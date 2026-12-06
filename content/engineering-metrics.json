@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-25T12:00:35.626Z",
+  "measuredAt": "2026-12-06T06:52:26.350Z",
   "playwright": {
     "listed": 62,
     "ciRunnable": 59,
@@ -23,12 +23,12 @@
     "repoUrl": "https://github.com/FarjanaAntora/QA-Lab",
     "actionsUrl": "https://github.com/FarjanaAntora/QA-Lab/actions",
     "latestWorkflowRun": {
-      "id": 45609042278,
-      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/45609042278",
+      "id": 47619736672,
+      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47619736672",
       "status": "in_progress",
       "conclusion": null,
-      "branch": "motion",
-      "createdAt": "2026-11-25T11:56:25Z"
+      "branch": "main",
+      "createdAt": "2026-12-06T06:48:19Z"
     }
   },
   "axe": {
@@ -145,7 +145,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpMs": 907
+      "fcpMs": 908
     },
     "runs": [
       {
@@ -156,7 +156,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1060
+        "fcpMs": 1062
       },
       {
         "page": "home",
@@ -166,51 +166,51 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1060
+        "fcpMs": 1062
       },
       {
         "page": "case-study",
         "path": "/projects/healthscan-test-plan",
         "formFactor": "mobile",
         "performance": 98,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100,
-        "fcpMs": 909
-      },
-      {
-        "page": "case-study",
-        "path": "/projects/healthscan-test-plan",
-        "formFactor": "desktop",
-        "performance": 86,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100,
-        "fcpMs": 907
-      },
-      {
-        "page": "cv",
-        "path": "/cv",
-        "formFactor": "mobile",
-        "performance": 98,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100,
-        "fcpMs": 907
-      },
-      {
-        "page": "cv",
-        "path": "/cv",
-        "formFactor": "desktop",
-        "performance": 86,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
         "fcpMs": 908
+      },
+      {
+        "page": "case-study",
+        "path": "/projects/healthscan-test-plan",
+        "formFactor": "desktop",
+        "performance": 87,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 910
+      },
+      {
+        "page": "cv",
+        "path": "/cv",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 908
+      },
+      {
+        "page": "cv",
+        "path": "/cv",
+        "formFactor": "desktop",
+        "performance": 85,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 910
       }
     ]
   },
-  "updatedAt": "2026-11-25T12:00:35.626Z",
+  "updatedAt": "2026-12-06T06:52:26.350Z",
   "playwrightPassed": 59,
   "axeViolations": 6,
   "lighthouseLegacy": {
@@ -218,6 +218,6 @@
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
-    "fcpMs": 907
+    "fcpMs": 908
   }
 }
