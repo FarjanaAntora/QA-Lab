@@ -363,8 +363,13 @@ test.describe("theme system", () => {
   });
 
   test("theme radiogroup supports arrow keys", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.removeItem("qalab-theme");
+    });
     await page.goto("/");
     const dark = page.getByRole("radio", { name: "Dark" });
+    await dark.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await dark.focus();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator("html")).toHaveAttribute(
@@ -375,5 +380,47 @@ test.describe("theme system", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.keyboard.press("ArrowRight");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "aurora");
+  });
+
+  test("stored theme is applied before paint (no wrong-theme flash)", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("qalab-theme", "aurora");
+      (window as unknown as { __themeSamples?: string[] }).__themeSamples = [];
+      const sample = () => {
+        const samples = (window as unknown as { __themeSamples: string[] })
+          .__themeSamples;
+        samples.push(
+          document.documentElement.getAttribute("data-theme") ?? "missing",
+        );
+      };
+      const observe = () => {
+        sample();
+        new MutationObserver(sample).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+      };
+      if (document.documentElement) observe();
+      else document.addEventListener("DOMContentLoaded", observe);
+    });
+
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "aurora");
+
+    const samples = await page.evaluate(
+      () =>
+        (window as unknown as { __themeSamples?: string[] }).__themeSamples ??
+        [],
+    );
+    expect(samples.length).toBeGreaterThan(0);
+    expect(samples.some((value) => value === "aurora")).toBeTruthy();
+    // Boot script should set aurora before React paints; never flash another theme.
+    expect(
+      samples.filter(
+        (value) => value !== "missing" && value !== "aurora",
+      ),
+    ).toEqual([]);
   });
 });

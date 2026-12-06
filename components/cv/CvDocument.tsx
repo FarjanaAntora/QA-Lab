@@ -11,7 +11,6 @@ export default function CvDocument() {
       <header className={styles.masthead}>
         <h1 className={styles.name}>{cvData.name}</h1>
         <p className={styles.title}>{cvData.title}</p>
-        <p className={styles.specialty}>{cvData.specialty}</p>
         <p className={styles.contact}>
           <span>{cvData.location}</span>
           <span aria-hidden="true"> · </span>
@@ -76,15 +75,6 @@ export default function CvDocument() {
             ) : null}
           </div>
         ))}
-      </section>
-
-      <section className={styles.block}>
-        <h2 className={styles.sectionLabel}>Key Achievements</h2>
-        <ul className={styles.bullets}>
-          {cvData.achievements.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </section>
 
       <section className={styles.block}>

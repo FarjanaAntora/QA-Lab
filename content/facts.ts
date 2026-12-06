@@ -1,8 +1,59 @@
+/** Shared site facts — single source for figures and headlines. */
+
+export const siteFacts = {
+  name: "Aktia Farjana Antora",
+  title: "Lead SQA Engineer",
+  headline:
+    "Lead SQA Engineer. Manual testing first, with automation and AI-assisted QA.",
+  homeTitle: "Aktia Farjana Antora | Lead SQA Engineer",
+  homeDescription:
+    "Manual testing first, with automation and AI-assisted QA.",
+  yearsStat: {
+    value: "8+",
+    label: "YEARS IN SOFTWARE AND QA",
+    definition: "About eight years of employment across software and QA roles.",
+  },
+  erpDefectsStat: {
+    value: "2,000+",
+    label: "DEFECTS FOUND ACROSS THE ERP",
+    definition:
+      "Defects uncovered as sole QA owner across five modules of a multi-client enterprise ERP.",
+  },
+  formulasStat: {
+    value: "140+",
+    label: "FORMULAS VALIDATED",
+    definition:
+      "Mathematical formulas validated with computed expected values as ground truth.",
+  },
+  erpClientsStat: {
+    value: "15+",
+    label: "CLIENTS SERVED ACROSS ABOUT TWO YEARS OF ERP QA",
+    definition:
+      "UK and EU clients served on one continuous Echologyx / Echotex ERP engagement.",
+  },
+  erpDefectsFigure: "2,000+",
+  formulasFigure: "140+",
+  erpClientsFigure: "15+",
+  memorialDefectsPerModule: "roughly 150-700 defects per module across five modules",
+  hppyTagline:
+    "88 user stories. 23 epics. Each traced from architecture risk to acceptance criteria.",
+  framing:
+    "Different systems. Different risks. Different outcomes. I've found 3 bugs in a test that took 160 hours to build, 60 in one that took 2, and 2,000+ across five ERP modules. The numbers aren't contradictory. They're context. My job is not to make the bug count bigger. It's to make the risk smaller.",
+  echologyxNote:
+    "Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs.",
+  echologyxErpSummary:
+    "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Uncovered 2,000+ defects across the ERP, including its API.",
+  abCheckingPhrase: "a checking role, not a lead role",
+  abCompany: "Echologyx / Echotex",
+  jmeter: "JMeter (working knowledge)",
+} as const;
+
 export type CaseStudyFacts = {
   slug: string;
   title: string;
   /** One-line positioning for OG images and meta description. */
   positioning: string;
+  tagline?: string;
   ogTitle: string;
   ogDescription: string;
 };
@@ -11,20 +62,19 @@ export const caseStudyFacts: CaseStudyFacts[] = [
   {
     slug: "healthscan-test-plan",
     title: "Hppy AI - Enterprise Test Plan",
-    positioning:
-      "Enterprise test plan and live product QA. Some of it shipped. Some of it is still in flight.",
+    positioning: siteFacts.hppyTagline,
+    tagline: siteFacts.hppyTagline,
     ogTitle: "Hppy AI - Enterprise Test Plan | Aktia Farjana Antora",
-    ogDescription:
-      "Enterprise test plan and live product QA. Some of it shipped. Some of it is still in flight.",
+    ogDescription: siteFacts.hppyTagline,
   },
   {
     slug: "mhm-ehr-qa",
     title: "Memorial Houston Medical - EHR Quality Ownership",
-    positioning: "EHR quality ownership. Five modules. One identity layer. Sole QA.",
+    positioning:
+      "EHR quality ownership. Five modules. One identity layer. Sole QA.",
     ogTitle:
       "Memorial Houston Medical - EHR Quality Ownership | Aktia Farjana Antora",
-    ogDescription:
-      "EHR quality ownership. Five modules. One identity layer. Sole QA.",
+    ogDescription: `${siteFacts.memorialDefectsPerModule}. Sole QA on a US hospital ERP/EHR.`,
   },
   {
     slug: "enterprise-erp-qa",
@@ -32,8 +82,7 @@ export const caseStudyFacts: CaseStudyFacts[] = [
     positioning:
       "Sole QA ownership across a multi-client ERP engagement. Fifteen-plus clients. One continuous platform.",
     ogTitle: "Enterprise ERP QA | Aktia Farjana Antora",
-    ogDescription:
-      "Sole QA ownership across a multi-client ERP engagement. Fifteen-plus clients. One continuous platform.",
+    ogDescription: `${siteFacts.echologyxNote} ${siteFacts.echologyxErpSummary}`,
   },
   {
     slug: "bd-government-qa",

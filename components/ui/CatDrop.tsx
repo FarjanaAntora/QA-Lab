@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { MOTION_EASE } from "@/lib/motion";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
@@ -175,15 +175,14 @@ function kindFor(theme: Theme) {
   return "orange";
 }
 
+const emptySubscribe = () => () => {};
+
 export default function CatDrop() {
   const reduce = usePrefersReducedMotion();
   const { theme } = useTheme();
   const [gone, setGone] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
+  // Client-only mount gate without setState-in-effect (avoids SSR/hydration mismatch for motion).
+  const ready = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   return (
     <div

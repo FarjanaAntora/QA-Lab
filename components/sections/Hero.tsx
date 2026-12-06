@@ -5,6 +5,7 @@ import CV from "@/components/sections/CV";
 import CatDrop from "@/components/ui/CatDrop";
 import EasterEgg from "@/components/ui/EasterEgg";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Stagger";
+import { siteFacts } from "@/content/facts";
 import { MOTION_EASE } from "@/lib/motion";
 import styles from "./Hero.module.css";
 
@@ -69,10 +70,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
         >
-          <p className={styles.role}>
-            Lead QA Engineer. Manual testing first, with automation and
-            AI-assisted QA on top.
-          </p>
+          <p className={styles.role}>{siteFacts.headline}</p>
           <StaggerGroup className={styles.tags}>
             {tags.map((tag) => (
               <StaggerItem key={tag}>

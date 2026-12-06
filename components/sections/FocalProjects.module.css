@@ -283,7 +283,8 @@
 }
 
 html[data-theme="dark"] .rosterLogo img,
-html[data-theme="bottle-green"] .rosterLogo img {
+html[data-theme="bottle-green"] .rosterLogo img,
+html[data-theme="aurora"] .rosterLogo img {
   filter: invert(1) brightness(1.12);
 }
 

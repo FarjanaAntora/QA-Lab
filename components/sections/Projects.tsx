@@ -1,6 +1,7 @@
 import FocalProjects from "@/components/sections/FocalProjects";
 import SectionLabel from "@/components/ui/SectionLabel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { siteFacts } from "@/content/facts";
 import styles from "./Projects.module.css";
 
 export default function Projects() {
@@ -16,13 +17,7 @@ export default function Projects() {
           </p>
 
           <blockquote className={styles.framing}>
-            <p>
-              Different systems. Different risks. Different outcomes. I&apos;ve
-              found 3 bugs in a test that took 160 hours to build, 60 in one
-              that took 2, and 2,000+ across five ERP modules. The numbers
-              aren&apos;t contradictory. They&apos;re context. My job is not to
-              make the bug count bigger. It&apos;s to make the risk smaller.
-            </p>
+            <p>{siteFacts.framing}</p>
           </blockquote>
         </ScrollReveal>
 

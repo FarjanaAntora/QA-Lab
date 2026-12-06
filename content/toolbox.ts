@@ -1,44 +1,114 @@
-export type ToolboxData = {
-  core: string[];
-  supporting: string[];
-  testingTypes: string[];
+export type ToolTier = "core" | "supporting";
+
+export type ToolboxTag = {
+  label: string;
+  tier: ToolTier;
+};
+
+export type ToolboxCategory = {
+  category: string;
+  items: ToolboxTag[];
 };
 
 /**
- * Hands-on tools only — matches the CV skills list.
- * JMeter is working knowledge, not a core claim.
+ * Canonical skills / toolbox list — shared with CV skills lines.
+ * Core = default TechTag; Also used = compact TechTag.
  */
-export const toolbox: ToolboxData = {
-  core: [
-    "Playwright",
-    "Selenium",
-    "Python",
-    "Postman",
-    "Swagger",
-    "Pytest",
-    "GitHub Actions",
-    "GitLab CI",
-    "SQL",
-    "DeepEval",
-    "LangSmith",
-    "Jira",
-    "BrowserStack",
-  ],
-  supporting: [
-    "JavaScript",
-    "C#",
-    "ClickUp",
-    "Notion",
-    "JMeter (working knowledge)",
-  ],
-  testingTypes: [
-    "Functional",
-    "Regression",
-    "Exploratory",
-    "UAT",
-    "Integration",
-    "Mobile (iOS / Android)",
-    "Multi-tenant isolation",
-    "RBAC",
-  ],
-};
+export const toolboxCategories: ToolboxCategory[] = [
+  {
+    category: "Manual Testing",
+    items: [
+      { label: "functional", tier: "core" },
+      { label: "regression", tier: "core" },
+      { label: "exploratory", tier: "core" },
+      { label: "UAT", tier: "core" },
+      { label: "end-to-end", tier: "core" },
+      { label: "cross-browser", tier: "core" },
+    ],
+  },
+  {
+    category: "Test Design",
+    items: [
+      { label: "requirements analysis", tier: "core" },
+      { label: "test plans, scenarios and cases", tier: "core" },
+      { label: "boundary value analysis", tier: "core" },
+      { label: "equivalence partitioning", tier: "core" },
+      { label: "risk-based testing", tier: "core" },
+    ],
+  },
+  {
+    category: "Defect Management",
+    items: [
+      { label: "Jira", tier: "core" },
+      { label: "ClickUp", tier: "supporting" },
+      { label: "Notion", tier: "supporting" },
+      { label: "severity and priority triage", tier: "core" },
+      { label: "root-cause discussion", tier: "core" },
+      { label: "retesting and closure", tier: "core" },
+    ],
+  },
+  {
+    category: "Automation & CI/CD",
+    items: [
+      { label: "Playwright", tier: "core" },
+      { label: "Selenium (Python)", tier: "core" },
+      { label: "Pytest", tier: "core" },
+      { label: "Postman", tier: "core" },
+      { label: "GitHub Actions", tier: "core" },
+      { label: "GitLab CI", tier: "core" },
+    ],
+  },
+  {
+    category: "API & Data",
+    items: [
+      { label: "Swagger", tier: "core" },
+      { label: "REST API validation", tier: "core" },
+      { label: "SQL data integrity checks", tier: "core" },
+    ],
+  },
+  {
+    category: "Mobile Testing",
+    items: [
+      { label: "iOS and Android on real devices", tier: "core" },
+      { label: "BrowserStack", tier: "core" },
+      { label: "browser DevTools device emulation", tier: "core" },
+    ],
+  },
+  {
+    category: "AI-Assisted QA",
+    items: [
+      { label: "Claude (drafting, human-verified)", tier: "core" },
+      { label: "DeepEval", tier: "core" },
+      { label: "LangSmith", tier: "core" },
+      { label: "LLM-as-judge", tier: "core" },
+    ],
+  },
+  {
+    category: "Performance & Access Control",
+    items: [
+      { label: "JMeter (working knowledge)", tier: "supporting" },
+      { label: "RBAC testing", tier: "core" },
+      { label: "tenant-isolation testing", tier: "core" },
+    ],
+  },
+  {
+    category: "Languages & Process",
+    items: [
+      { label: "Python", tier: "core" },
+      { label: "JavaScript", tier: "supporting" },
+      { label: "C# (background)", tier: "supporting" },
+      { label: "Agile/Scrum", tier: "core" },
+      { label: "SDLC", tier: "core" },
+      { label: "STLC", tier: "core" },
+      { label: "SOPs and training material", tier: "core" },
+    ],
+  },
+];
+
+/** Plain CV skill lines — same order and labels as the Toolbox. */
+export function cvSkillsFromToolbox() {
+  return toolboxCategories.map(({ category, items }) => ({
+    category,
+    items: items.map((item) => item.label).join(" · "),
+  }));
+}

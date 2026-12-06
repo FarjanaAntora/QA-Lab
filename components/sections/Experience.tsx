@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
 import { experience, type ExperienceItem } from "@/content/experience";
+import { fieldReports } from "@/content/field-reports";
 import SectionLabel from "@/components/ui/SectionLabel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Stagger";
@@ -52,11 +54,24 @@ function TimelineItem({ item }: { item: ExperienceItem }) {
             }}
           >
             <div className={styles.panelInner}>
-              <ul className={styles.responsibilities}>
-                {item.responsibilities.map((responsibility) => (
-                  <li key={responsibility}>{responsibility}</li>
-                ))}
-              </ul>
+              {item.groups?.map((group) => (
+                <div key={group.heading} className={styles.group}>
+                  <h4 className={styles.groupHeading}>{group.heading}</h4>
+                  <ul className={styles.responsibilities}>
+                    {group.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              {item.responsibilities?.length ? (
+                <ul className={styles.responsibilities}>
+                  {item.responsibilities.map((responsibility) => (
+                    <li key={responsibility}>{responsibility}</li>
+                  ))}
+                </ul>
+              ) : null}
 
               <div className={styles.tags}>
                 {item.technologies.map((tech) => (
@@ -92,6 +107,63 @@ export default function Experience() {
             </StaggerItem>
           ))}
         </StaggerGroup>
+
+        <ScrollReveal>
+          <div
+            className={styles.fieldReports}
+            data-testid="field-reports"
+            aria-label="Field reports"
+          >
+            <p className={`text-label ${styles.fieldReportsLabel}`}>
+              FIELD REPORTS
+            </p>
+            <div className={styles.fieldReportsGrid}>
+              {fieldReports.map((report) => {
+                const body = (
+                  <>
+                    <div className={styles.fieldReportHead}>
+                      <h3 className={styles.fieldReportTitle}>{report.title}</h3>
+                      <TechTag label={report.platform} size="compact" />
+                    </div>
+                    <dl className={styles.fieldReportRows}>
+                      {report.rows.map((row) => (
+                        <div key={row.label} className={styles.fieldReportRow}>
+                          <dt className={`text-mono ${styles.fieldReportKey}`}>
+                            {row.label}
+                          </dt>
+                          <dd className={styles.fieldReportValue}>{row.body}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </>
+                );
+
+                if (report.href) {
+                  return (
+                    <Link
+                      key={report.id}
+                      href={report.href}
+                      className={styles.fieldReportCard}
+                      data-testid={`field-report-${report.id}`}
+                    >
+                      {body}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <article
+                    key={report.id}
+                    className={`${styles.fieldReportCard} ${styles.fieldReportCardStatic}`}
+                    data-testid={`field-report-${report.id}`}
+                  >
+                    {body}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

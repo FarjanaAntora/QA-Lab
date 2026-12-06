@@ -44,7 +44,7 @@ def build() -> Path:
     pdf.set_font("Helvetica", "B", 18)
     pdf.cell(0, 8, "Aktia Farjana Antora", new_x="LMARGIN", new_y="NEXT")
     pdf.muted_line(
-        "Senior QA Automation Engineer | AI Quality Engineering"
+        "Lead SQA Engineer. Manual testing first, with automation and AI-assisted QA."
     )
     pdf.muted_line(
         "farjana1319ontu@gmail.com | Dhaka, Bangladesh"
@@ -55,10 +55,9 @@ def build() -> Path:
 
     pdf.section("Summary")
     pdf.body(
-        "Senior QA Automation Engineer with 8 years of experience across QA automation, "
-        "AI system testing, healthcare informatics, and government platforms. "
-        "Playwright suites run in CI. LLM output is scored for faithfulness "
-        "and hallucination rate rather than an exact string."
+        "Lead SQA Engineer with 8+ years in software and QA "
+        "across test strategy, UAT, release validation, API and data testing, and automation. "
+        "AI-assisted QA is supporting coverage, not the headline."
     )
 
     pdf.section("Experience")
@@ -70,7 +69,7 @@ def build() -> Path:
             [
                 "Architected and maintained Playwright automation suites integrated into CI/CD pipelines for 6+ concurrent client projects",
                 "Built AI agent checks with DeepEval and LangSmith (hallucination detection, LLM-as-judge, output consistency)",
-                "Sole QA for Memorial Houston Medical across 5 modules (UIS, PIS, EHR, BMS, Appointment Management): 457+ defects per module, 2,000+ total across the ERP including API-level defects",
+                "Sole QA for Memorial Houston Medical across 5 modules (UIS, PIS, EHR, BMS, Appointment Management): roughly 150-700 defects found per module; Selenium/Python regression for login, registration and EHR",
                 "Delivered QA across Bangladesh government platforms: Satellite Billing Module, BRRI, Conferencing Portal",
                 "Trained junior QA engineers and set the workflow for test design, defect reporting, and release review",
             ],
@@ -80,11 +79,11 @@ def build() -> Path:
             "Echologyx / Echotex",
             "Dec 2022 - Oct 2024",
             [
-                "Same company under different management. One continuous ERP engagement, 15+ clients across 2 years, including Memorial Houston Medical.",
-                "457+ defects per module, rolling up to 2,000+ total defects across the ERP, including API-level defects.",
-                "A/B testing on two systems: 160+ defects in one engagement, and 2 defects in a separate 120-hour project.",
-                "API, functional, regression, integration, and A/B testing across complex multi-module ERP platforms",
-                "Created and maintained SRS, SOP, and structured test documentation",
+                "Echologyx and Echotex are the same company under different management — one continuous ERP engagement.",
+                "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years); uncovered 2,000+ defects across the ERP, including its API.",
+                "A/B and web analytics checking role: a test that took 160 hours to develop had 3 bugs; a test that took 2 hours had 60 bugs.",
+                "API, functional, regression and integration testing; client requirements, SRS/SOP, design approval and QA",
+                "Wrote most of the SOPs plus training materials; a client showcased one manual under their own name",
                 "Managed full defect lifecycle in Jira across cross-functional international teams",
             ],
         ),
@@ -142,13 +141,13 @@ def build() -> Path:
 
     pdf.section("Skills")
     for skill in [
-        "Automation: Playwright, Selenium, Cypress, Pytest",
+        "Automation: Playwright, Selenium, Pytest",
         "API Testing: Postman, Swagger, REST API Automation",
-        "CI/CD & Engineering: GitHub Actions, GitLab CI, Jenkins, Docker, Git",
-        "Performance: JMeter, k6",
-        "Security: OWASP ZAP, Burp Suite",
-        "AI Testing: DeepEval, LangSmith, LLM-as-judge, Hallucination Detection",
-        "Languages: Python, JavaScript, TypeScript, C#, SQL",
+        "CI/CD & Engineering: GitHub Actions, GitLab CI, Git",
+        "Performance: JMeter (working knowledge)",
+        "AI Testing: DeepEval, LangSmith, LLM-as-judge",
+        "Languages: Python, JavaScript, C#, SQL",
+        "Project tools: Jira, ClickUp, Notion, BrowserStack",
     ]:
         pdf.bullet(skill)
 

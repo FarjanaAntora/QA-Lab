@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -315,9 +316,12 @@ function AbAnalyticsVisual() {
       <StaggerGroup className={styles.roster} aria-label="Client brands">
         {brandRoster.map((brand) => (
           <StaggerItem key={brand.name} className={styles.rosterLogo}>
-            <img
+            <Image
               src={brand.src}
               alt={brand.name}
+              width={120}
+              height={38}
+              unoptimized
               className={
                 "emblem" in brand && brand.emblem
                   ? styles.rosterEmblem
@@ -335,13 +339,13 @@ const abAnalyticsProject: SelectedProject = {
   id: abTestingFocal.id,
   number: "01",
   title: "A/B Analytics QA",
-  category: "A/B Testing · Analytics · Brand QA",
+  category: `${abTestingFocal.company ?? "Echologyx / Echotex"} · a checking role, not a lead role`,
   summary: abTestingFocal.summary,
   challenge:
     "Two engagements on different systems produced very different defect counts. Neither one corrects the other — the quality work is reading the risk, not chasing a bigger number.",
   tested: abTestingFocal.capabilities,
   interesting:
-    "Client-facing checking on experiments, traffic, event tracking and user journeys for premium global brands.",
+    "Echologyx / Echotex — a checking role, not a lead role. Client-facing checking on experiments, traffic, event tracking and user journeys for premium global brands.",
 };
 
 export default function SelectedWork() {

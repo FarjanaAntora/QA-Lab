@@ -128,6 +128,22 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <p className={`text-body ${styles.summary}`}>{project.summary}</p>
 
+        {project.fieldNote ? (
+          <aside
+            id={project.fieldNote.id}
+            className={styles.fieldNote}
+            data-testid="case-study-field-note"
+          >
+            <p className={`text-label ${styles.fieldNoteLabel}`}>
+              FIELD REPORT
+            </p>
+            <h2 className={`text-h3 ${styles.fieldNoteTitle}`}>
+              {project.fieldNote.title}
+            </h2>
+            <p className={styles.fieldNoteBody}>{project.fieldNote.body}</p>
+          </aside>
+        ) : null}
+
         {project.decision ? (
           <section className={styles.section} id="decision">
             <h2 className={`text-h3 ${styles.sectionHeading}`}>

@@ -1,3 +1,5 @@
+import { getCaseStudyFacts, siteFacts } from "@/content/facts";
+
 export type ProjectStatus = "live" | "coming-soon" | "delivered" | null;
 
 export type Project = {
@@ -13,6 +15,12 @@ export type Project = {
   approach: string[];
   challenge: string;
   outcome?: string;
+  /** Short boxed field-report note on the case study page. */
+  fieldNote?: {
+    id: string;
+    title: string;
+    body: string;
+  };
   github: string | null;
   decision?: {
     title: string;
@@ -22,12 +30,14 @@ export type Project = {
   related?: { href: string; label: string };
 };
 
+const hppyFacts = getCaseStudyFacts("healthscan-test-plan");
+
 export const projects: Project[] = [
   {
     slug: "healthscan-test-plan",
-    title: "Hppy AI - Enterprise Test Plan",
-    tagline: "88 user stories. 23 epics. Zero assumptions.",
-    role: "Lead QA Engineer",
+    title: hppyFacts?.title ?? "Hppy AI - Enterprise Test Plan",
+    tagline: siteFacts.hppyTagline,
+    role: "Lead SQA Engineer",
     status: null,
     category: "Test Strategy",
     technologies: [
@@ -35,25 +45,24 @@ export const projects: Project[] = [
       "Neo4j",
       "API Testing",
       "AI Validation",
-      "GDPR Compliance",
       "Playwright",
     ],
     summary:
-      "Comprehensive test plan for a healthcare AI document intelligence platform - architecture-risk traceability across 88 stories, covering OCR pipelines, LLM extraction validation, human-in-the-loop verification, consent compliance, and entitlement gating.",
+      "Comprehensive test plan for a healthcare AI document intelligence platform — architecture-risk traceability across 88 stories, covering OCR pipelines, LLM extraction validation, human-in-the-loop verification, consent compliance, and entitlement gating.",
     problem:
-      "The system processes real patient medical records using AI. A wrong extraction or an ungrounded AI answer has real-world consequences. Standard QA approaches were insufficient.",
+      "The system processes real patient medical records using AI. A wrong extraction or an ungrounded number has real-world consequences. Standard QA approaches were insufficient.",
     approach: [
       "Architecture-risk to acceptance-criteria traceability matrix for all 88 stories",
       "Adversarial security test suite: cross-user isolation, JWT tampering, Cypher injection via chat",
       "AI chat safety scenarios: hallucination, diagnosis refusal, cross-user data leakage",
       "Audit log completeness verification for every write event type",
       "4 end-to-end journey tests covering the complete patient flow",
-      "Compliance controls: TLS verification, encryption checks, consent capture audit",
+      "Compliance coverage across the platform's many compliance modules",
     ],
     challenge:
-      'Testing AI outputs that must never fabricate data, never diagnose, and always cite their source. Designing test cases for non-deterministic systems where "correct" is probabilistic.',
+      "Formula results have a correct value that can be computed. Acceptance thresholds follow international standards. The rest of the platform still has many compliance modules to cover.",
     outcome:
-      "Identified 10 gap categories in the original plan and added 40+ test cases. The engineering team used this plan for the MVP launch.",
+      "Identified 10 gap categories in the original plan and added 40+ test cases. Validated 140+ formulas with computed expected values as ground truth. The engineering team used this plan for the MVP launch.",
     github: null,
     decision: {
       title: "When there is no exact answer",
@@ -63,32 +72,16 @@ export const projects: Project[] = [
       },
       steps: [
         {
-          label: "Risk",
-          body: "The model can return an answer that sounds medically plausible and is unsupported by the record. A pass/fail assertion on the wording misses that.",
+          label: "Ground truth",
+          body: "For formulas, ground truth is the mathematics itself. Expected values are computed, not judged.",
         },
         {
-          label: "Question",
-          body: "How do you test “correct” when the same input can come back in different words, and there is no single string to assert?",
+          label: "Thresholds",
+          body: "Acceptance thresholds follow international standards. Specific standard names are not listed here.",
         },
         {
-          label: "Decision",
-          body: "Split the problem. Extraction accuracy and formula results have a correct value, so they stay on deterministic checks. Whether an answer is grounded, faithful, and relevant is a different problem, and it needs a different test.",
-        },
-        {
-          label: "Implementation",
-          body: "DeepEval scores the output against ground-truth benchmarks for faithfulness, answer relevance, and hallucination rate. An LLM-as-judge scores denial reasoning, appeals recommendations, and risk scores. The gate is a threshold on that score. LangSmith traces the call. On the extraction path, a person still verifies what the model pulled from the document. This is the same system as the Playwright + AI Evaluation Framework, running on these products.",
-        },
-        {
-          label: "Failure",
-          body: "The first gate asserted the answer text. A supported answer in different words failed the fixture. A fluent answer was never compared with the source.",
-        },
-        {
-          label: "Response",
-          body: "Model answers moved off string match. Faithfulness, relevance, and hallucination rate became the semantic gate. Denial reasoning, appeals, and risk scores go through the judge. Extraction and the formula suite stayed on exact checks, because those outputs have a correct value. LangSmith holds the trace when the prompt or the model changes, including the switch between GPT-4 and Gemini.",
-        },
-        {
-          label: "Result",
-          body: "Green means the journey ran and the faithfulness score cleared its threshold against the ground truth. A weak score fails the build. Beside that score, the product rules still hold: do not fabricate, do not diagnose, cite the source.",
+          label: "Compliance",
+          body: "The platform has many compliance modules. Coverage follows the same risk-to-acceptance trace used for the 88 stories and 23 epics.",
         },
       ],
     },
@@ -129,6 +122,11 @@ export const projects: Project[] = [
       "Owning quality alone across a hospital platform. Coverage had to follow the identity model and the workflows that actually move patient data, not a catalogue of every possible click.",
     outcome:
       "Roughly 150–700 defects found per module across the five modules (approximate; exact Jira counts pending). Selenium/Python regression held login, registration, and EHR paths in place as the modules changed.",
+    fieldNote: {
+      id: "field-report",
+      title: "Field report: the booking that broke across time zones",
+      body: "A reported scheduling malfunction in appointment booking (15-minute slots, rescheduling, replacing a booked doctor) affected a user in the US. A VPN alone could not reproduce it. Root cause: the US (Texas) vs Bangladesh time-zone difference, which the code did not handle. Developers corrected it; I validated the fix.",
+    },
     github: null,
   },
   {
@@ -149,7 +147,7 @@ export const projects: Project[] = [
       "SQL",
     ],
     summary:
-      "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. This is a separate platform from Memorial Houston Medical. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
+      "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
     problem:
       "A shared ERP serving many clients cannot be treated as one happy path. Each client configuration still has to hold on the same platform, and defects in API or module boundaries multiply across the portfolio.",
     approach: [
@@ -171,7 +169,7 @@ export const projects: Project[] = [
     title: "Bangladesh Government Systems - QA Portfolio",
     tagline:
       "Public-sector delivery where a wrong figure is a public failure.",
-    role: "Lead QA Engineer",
+    role: "Lead SQA Engineer",
     status: "delivered",
     category: "Government / GovTech",
     technologies: [

@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import Nav from "@/components/layout/Nav";
 import ThemeProvider from "@/components/theme/ThemeProvider";
 import FriendsWalk from "@/components/ui/FriendsWalk";
+import { siteFacts } from "@/content/facts";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const homeTitle = "Aktia Farjana Antora | Lead SQA Engineer";
-const homeDescription =
-  "Manual testing first, with automation and AI-assisted QA.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: homeTitle,
-  description: homeDescription,
+  title: siteFacts.homeTitle,
+  description: siteFacts.homeDescription,
   alternates: {
     canonical: absoluteUrl("/"),
   },
@@ -22,13 +19,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: absoluteUrl("/"),
     siteName: "THE QA LAB",
-    title: homeTitle,
-    description: homeDescription,
+    title: siteFacts.homeTitle,
+    description: siteFacts.homeDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: homeTitle,
-    description: homeDescription,
+    title: siteFacts.homeTitle,
+    description: siteFacts.homeDescription,
   },
 };
 

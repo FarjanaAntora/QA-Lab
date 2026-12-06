@@ -1,3 +1,10 @@
+import { siteFacts } from "@/content/facts";
+
+export type ExperienceGroup = {
+  heading: string;
+  bullets: string[];
+};
+
 export type ExperienceItem = {
   id: string;
   role: string;
@@ -5,7 +12,8 @@ export type ExperienceItem = {
   companyShort: string;
   period: string;
   summary: string;
-  responsibilities: string[];
+  responsibilities?: string[];
+  groups?: ExperienceGroup[];
   technologies: string[];
   highlight: string | null;
 };
@@ -13,19 +21,59 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     id: "ghit",
-    role: "Lead SQA Engineer",
+    role: siteFacts.title,
     company: "Golden Harvest Infotech Ltd",
     companyShort: "GHIT",
     period: "Oct 2024 - Present",
     summary:
       "Lead SQA across healthcare, multi-tenant SaaS, booking, and government platforms — manual depth first, automation and AI-assisted QA as extensions.",
-    responsibilities: [
-      "Sole QA for Memorial Houston Medical across five modules (UIS, PIS, EHR, BMS, Appointment Management), with roughly 150–700 defects found per module; validated data flows, forms, UI behaviour, API and SQL results",
-      "Multi-tenant SaaS (Healthcare RCM): tenant isolation, configuration, RBAC, and proof-of-concept client onboarding",
-      "Validated 140+ mathematical formulas for Hppy AI against computed ground truth and international-standard thresholds",
-      "Turned stable manual regression into Selenium/Python coverage for Memorial Houston Medical; Playwright, Postman/Swagger, and CI health checks (GitHub Actions, GitLab CI)",
-      "AI-assisted test preparation with Claude, human-verified end to end; DeepEval and LangSmith evaluation on Hppy AI products",
-      "Designing a human-in-the-loop AI validation workflow for a manuscript digitisation project; mentor junior QA engineers",
+    groups: [
+      {
+        heading: "Release validation, UAT and quality ownership",
+        bullets: [
+          "Lead end-to-end QA, UAT and release validation across client-facing platforms: Memorial Houston Medical, multi-tenant healthcare SaaS, international booking portals and Bangladesh government systems.",
+          "Own QA release readiness and give the go/no-go verdict on releases.",
+          "Write test plans, scenarios and test cases from requirements and acceptance criteria; own defect reporting, severity and priority triage, and retesting.",
+          "Coordinate with developers, vendors, external teams and client teams, including across time zones, on government and international projects; train and mentor junior QA engineers.",
+        ],
+      },
+      {
+        heading: "Production issue investigation and root-cause analysis",
+        bullets: [
+          "Memorial Houston Medical: a reported scheduling malfunction in appointment booking (15-minute slots, rescheduling, replacing a booked doctor). A VPN alone could not reproduce it. Root cause: the US (Texas) vs Bangladesh time-zone difference, which the code did not handle. Validated the fix after the developers corrected it.",
+          "Ecoventura booking platform: a client could not see the holiday campaign. Root cause: Safari cache behaviour. Added Safari cache clearing to the test cases to prevent a repeat.",
+        ],
+      },
+      {
+        heading: "API, data and access-control testing",
+        bullets: [
+          "Memorial Houston Medical, five modules: roughly 150-700 defects found per module, with API and SQL verification.",
+          "Multi-tenant isolation and RBAC testing.",
+          "140+ formulas validated for Hppy AI, using computed expected values as ground truth.",
+        ],
+      },
+      {
+        heading: "Automation and CI/CD",
+        bullets: [
+          "Selenium/Python regression suite for Memorial Houston Medical.",
+          "Playwright on web projects; Postman and Swagger API checks.",
+          "Scheduled CI/CD runs (GitHub Actions, GitLab CI) with a nightly pipeline health check on live products, including a proof-of-concept client deployment.",
+        ],
+      },
+      {
+        heading: "Functional and exploratory testing",
+        bullets: [
+          "Booking platform with an embedded payment form and a WordPress middleware layer (booking numbers, seat counts): all-or-nothing package, charter and bulk bookings, and payment through live and other channels.",
+          "Bangladesh government platforms (Satellite Billing, BRRI, Conferencing Portal): risk-based coverage, SQL verification and UAT support.",
+        ],
+      },
+      {
+        heading: "AI-assisted QA (supporting)",
+        bullets: [
+          "Claude used to draft test cases, test data and bug reports; every output verified by hand.",
+          "LLM output evaluation on Hppy AI with DeepEval, LangSmith and LLM-as-judge.",
+        ],
+      },
     ],
     technologies: [
       "Manual Testing",
@@ -48,15 +96,15 @@ export const experience: ExperienceItem[] = [
     company: "Echologyx / Echotex",
     companyShort: "Echologyx / Echotex",
     period: "Dec 2022 - Oct 2024",
-    summary:
-      "Echologyx and Echotex are the same company under different management — one continuous ERP engagement: sole QA across 5 modules and 15+ UK/EU clients over about two years.",
+    summary: `${siteFacts.echologyxNote} Sole QA across 5 modules and ${siteFacts.erpClientsFigure} UK/EU clients over about two years.`,
     responsibilities: [
-      "Sole QA owner of 5 modules of a multi-client enterprise ERP (separate from Memorial Houston Medical)",
-      "Uncovered 2,000+ defects across the ERP, including its API",
-      "Ownership covered client requirements, SRS and SOP documentation, design approval, and QA — API, functional, regression and integration testing with Jira defect lifecycle management",
-      "Wrote most of the SOPs for the ERP modules plus SRS and test documentation, and created training materials (video and instruction manual); a client showcased one manual under their own name",
+      "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years)",
+      `Uncovered ${siteFacts.erpDefectsFigure} defects across the ERP, including its API`,
+      "Ownership covered client requirements, technical documentation (SRS and SOP), design approval, and QA; API, functional, regression and integration testing with Jira defect lifecycle management",
+      "Wrote most of the SOPs for the ERP modules, plus SRS and test documentation",
+      "Created training materials (video and instruction manual); a client showcased one manual under their own name",
       "Mobile testing on iOS and Android with real devices, DevTools and BrowserStack",
-      "A/B tests and web analytics checking for global luxury and automotive brands — a checking role, not a lead role; a test that took 160 hours to develop had 3 bugs, and a test that took 2 hours to develop had 60 bugs",
+      `A/B tests and web analytics checking for global luxury and automotive brands — ${siteFacts.abCheckingPhrase}; a test that took 160 hours to develop had 3 bugs, and a test that took 2 hours to develop had 60 bugs`,
     ],
     technologies: [
       "Manual Testing",
@@ -66,8 +114,7 @@ export const experience: ExperienceItem[] = [
       "Jira",
       "SQL",
     ],
-    highlight:
-      "Sole QA owner of 5 modules across 15+ clients. 2,000+ defects across the ERP, including API defects.",
+    highlight: siteFacts.echologyxErpSummary,
   },
   {
     id: "nordic",
@@ -93,8 +140,7 @@ export const experience: ExperienceItem[] = [
     summary:
       "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
     responsibilities: [
-      "Managed and trained a team of 80",
-      "Requirements analysis, QA oversight and quality reporting for international clients",
+      "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
     ],
     technologies: ["Jira", "Excel", "Manual Testing"],
     highlight: null,

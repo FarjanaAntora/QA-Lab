@@ -166,36 +166,12 @@ export default function FocalProjects() {
   return (
     <div className={styles.stack}>
       <ScrollReveal>
-        <article className={`${styles.focal} ${styles.focalEditorial}`}>
-          <div className={styles.copy}>
-            <FocalHeader project={hppyFocal} />
-            <ul className={styles.capabilities}>
-              {hppyFocal.capabilities.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <FocalTags project={hppyFocal} />
-            {hppyFocal.highlight ? (
-              <blockquote className={styles.highlight}>
-                {hppyFocal.highlight}
-              </blockquote>
-            ) : null}
-            {hppyFocal.judgment ? (
-              <p className={styles.judgment}>{hppyFocal.judgment}</p>
-            ) : null}
-            <FocalCta project={hppyFocal} />
-          </div>
-          <HppyVisual />
-        </article>
-      </ScrollReveal>
-
-      <ScrollReveal>
         <article className={`${styles.focal} ${styles.focalSplit}`}>
           <div className={styles.copy}>
             <FocalHeader project={mhmFocal} />
             <FigureStack
               figures={mhmFigures}
-              label="ERP defect counts"
+              label="Memorial Houston Medical defect counts"
             />
             <ul className={styles.capabilities}>
               {mhmFocal.capabilities.map((item) => (
@@ -241,6 +217,30 @@ export default function FocalProjects() {
             ) : null}
             <FocalCta project={enterpriseErpFocal} />
           </div>
+        </article>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <article className={`${styles.focal} ${styles.focalEditorial}`}>
+          <div className={styles.copy}>
+            <FocalHeader project={hppyFocal} />
+            <ul className={styles.capabilities}>
+              {hppyFocal.capabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <FocalTags project={hppyFocal} />
+            {hppyFocal.highlight ? (
+              <blockquote className={styles.highlight}>
+                {hppyFocal.highlight}
+              </blockquote>
+            ) : null}
+            {hppyFocal.judgment ? (
+              <p className={styles.judgment}>{hppyFocal.judgment}</p>
+            ) : null}
+            <FocalCta project={hppyFocal} />
+          </div>
+          <HppyVisual />
         </article>
       </ScrollReveal>
 

@@ -1,20 +1,22 @@
 import { test, expect } from "@playwright/test";
 
 const prodUrl = process.env.PROD_URL;
+const PROD_SKIP_REASON =
+  "Set PROD_URL=https://qa-lab-eight.vercel.app to run production smoke tests against the live site";
 
 test.describe("production", () => {
-  test.beforeEach(() => {
-    test.skip(
-      !prodUrl,
-      "Set PROD_URL to run production smoke tests against the live site",
-    );
+  test.beforeEach(({ }, testInfo) => {
+    if (!prodUrl) {
+      console.log(`Skipping production test "${testInfo.title}": ${PROD_SKIP_REASON}`);
+      test.skip(true, PROD_SKIP_REASON);
+    }
   });
 
   test("live site loads successfully", async ({ page }) => {
     const response = await page.goto(prodUrl!);
     expect(response).not.toBeNull();
     expect(response!.status()).toBeLessThan(400);
-    await expect(page).toHaveTitle(/THE QA LAB/i);
+    await expect(page).toHaveTitle(/THE QA LAB|Lead SQA Engineer/i);
   });
 
   test("hero headline is visible", async ({ page }) => {

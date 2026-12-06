@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeSwitch from "@/components/theme/ThemeSwitch";
 import styles from "./Nav.module.css";
@@ -58,9 +59,9 @@ export default function Nav() {
       <header
         className={`${styles.nav} ${scrolled ? styles.navScrolled : ""}`}
       >
-        <a href="/" className={styles.brand}>
+        <Link href="/" className={styles.brand}>
           THE QA LAB
-        </a>
+        </Link>
 
         <div className={styles.right}>
           <ThemeSwitch />

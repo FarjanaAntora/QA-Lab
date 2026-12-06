@@ -20,8 +20,11 @@ export default function EasterEgg() {
   const reduce = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [glitch, setGlitch] = useState(false);
-  const [display, setDisplay] = useState(GLITCH_LINE);
+  const [scrambled, setScrambled] = useState<string | null>(null);
   const hideTimer = useRef<number | null>(null);
+
+  // Derive display during render — no setState when glitch turns off.
+  const display = glitch ? (scrambled ?? GLITCH_LINE) : GLITCH_LINE;
 
   useEffect(() => {
     if (!open) return;
@@ -53,16 +56,12 @@ export default function EasterEgg() {
   }, [reduce]);
 
   useEffect(() => {
-    if (!glitch) {
-      setDisplay(GLITCH_LINE);
-      return;
-    }
+    if (!glitch) return;
 
     if (
       reduce ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      setDisplay(GLITCH_LINE);
       return;
     }
 
@@ -70,12 +69,12 @@ export default function EasterEgg() {
     const id = window.setInterval(() => {
       frame += 1;
       if (frame > 8) {
-        setDisplay(GLITCH_LINE);
+        setScrambled(GLITCH_LINE);
         window.clearInterval(id);
         return;
       }
 
-      setDisplay(
+      setScrambled(
         GLITCH_LINE.split("")
           .map((char) => {
             if (char === " " || char === "." || Math.random() > 0.45) {
@@ -95,6 +94,7 @@ export default function EasterEgg() {
       window.clearTimeout(hideTimer.current);
       hideTimer.current = null;
     }
+    setScrambled(null);
     setGlitch(true);
   };
 

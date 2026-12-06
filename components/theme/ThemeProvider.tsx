@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -24,6 +23,8 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+const THEME_CHANGE_EVENT = "qalab-theme";
+
 function readTheme(): Theme {
   if (typeof document === "undefined") return "dark";
   const fromDom = document.documentElement.getAttribute("data-theme");
@@ -37,23 +38,35 @@ function readTheme(): Theme {
   return themeFromSystem();
 }
 
-export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+function subscribe(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
+}
 
-  useEffect(() => {
-    const current = readTheme();
-    setThemeState(current);
-    applyTheme(current);
-  }, []);
+function getSnapshot(): Theme {
+  return readTheme();
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+export default function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
     applyTheme(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       /* private mode */
     }
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);

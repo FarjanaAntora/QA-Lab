@@ -3,26 +3,29 @@
 import SectionLabel from "@/components/ui/SectionLabel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Stagger";
+import { siteFacts } from "@/content/facts";
 import styles from "./Me.module.css";
 
 const stats = [
   {
-    value: "6.5",
-    label: "YEARS DEDICATED QA (8 IN SOFTWARE)",
+    value: siteFacts.yearsStat.value,
+    label: siteFacts.yearsStat.label,
+    tooltip: siteFacts.yearsStat.definition,
   },
   {
-    value: "2,000+",
-    label: "DEFECTS FOUND IN ERP, SOLE QA OWNER OF 5 MODULES",
+    value: siteFacts.erpDefectsStat.value,
+    label: siteFacts.erpDefectsStat.label,
+    tooltip: siteFacts.erpDefectsStat.definition,
   },
   {
-    value: "140+",
-    label: "FORMULAS VALIDATED",
-    tooltip:
-      "Mathematical formula verification for a clinical AI platform",
+    value: siteFacts.formulasStat.value,
+    label: siteFacts.formulasStat.label,
+    tooltip: siteFacts.formulasStat.definition,
   },
   {
-    value: "5",
-    label: "MODULES TESTED, MEMORIAL HOUSTON MEDICAL",
+    value: siteFacts.erpClientsStat.value,
+    label: siteFacts.erpClientsStat.label,
+    tooltip: siteFacts.erpClientsStat.definition,
   },
 ] as const;
 
@@ -35,16 +38,16 @@ export default function Me() {
         <div className={styles.grid}>
           <div className={styles.copy}>
             <p className={styles.identity}>
-              Senior QA Automation Engineer | AI Quality Engineering
+              {siteFacts.title} | Manual testing, automation, API and data
             </p>
             <h2 className={`text-h2 ${styles.heading}`}>
               Quality is not a phase.
             </h2>
             <div className={styles.body}>
               <p>
-                I&apos;m a Lead SQA Engineer with 6.5 years of dedicated QA
-                experience (8 in software), from manual testing fundamentals
-                through{" "}
+                I&apos;m a {siteFacts.title} with{" "}
+                {siteFacts.yearsStat.value} years in software and QA, from
+                manual testing fundamentals through{" "}
                 <span className={styles.tech}>automation</span>,{" "}
                 <span className={styles.tech}>CI/CD</span>,{" "}
                 <span className={styles.tech}>AI system validation</span> and{" "}
@@ -59,10 +62,8 @@ export default function Me() {
               <p>
                 From that base, the automation and AI work followed naturally.
                 My day job now involves testing AI agents for healthcare
-                platforms —{" "}
-                <span className={styles.tech}>hallucination detection</span>,{" "}
-                <span className={styles.tech}>LLM output validation</span>,
-                prompt-response consistency using{" "}
+                platforms — LLM output validation and prompt-response
+                consistency using{" "}
                 <span className={styles.tech}>DeepEval</span> and{" "}
                 <span className={styles.tech}>LangSmith</span>. Before that
                 became a job title anyone recognised, I was already doing it.

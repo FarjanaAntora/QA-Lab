@@ -12,15 +12,28 @@ test.describe("sections", () => {
     await expect(hero).toContainText(
       "I'm here to make sure our users don't.",
     );
+    await expect(hero).toContainText("Lead SQA Engineer");
+    await expect(hero.getByText("Lead QA Engineer")).toHaveCount(0);
   });
 
   test("me section is visible with key copy", async ({ page }) => {
     const section = page.locator("#me");
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
+    await expect(section).toContainText("Lead SQA Engineer");
     await expect(section).toContainText("Quality is not a phase");
     await expect(section).toContainText("junior QA engineers");
     await expect(section).toContainText("QA Manager at Quantanite");
+    await expect(section).toContainText("8+");
+    await expect(section).toContainText("YEARS IN SOFTWARE AND QA");
+    await expect(section).toContainText("15+");
+    await expect(section).toContainText(
+      "CLIENTS SERVED ACROSS ABOUT TWO YEARS OF ERP QA",
+    );
+    await expect(section.getByText("Senior QA Automation Engineer")).toHaveCount(
+      0,
+    );
+    await expect(section.getByText("AI Quality Engineer")).toHaveCount(0);
   });
 
   test("experience section is visible and contains GHIT", async ({ page }) => {
@@ -28,6 +41,8 @@ test.describe("sections", () => {
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
     await expect(section).toContainText("GHIT");
+    await expect(section.getByTestId("field-reports")).toBeVisible();
+    await expect(section).toContainText("FIELD REPORTS");
   });
 
   test("toolbox section is visible and contains Playwright", async ({
@@ -37,26 +52,48 @@ test.describe("sections", () => {
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
     await expect(section).toContainText("Playwright");
+    await expect(section).toContainText("Automation & CI/CD");
+    await expect(section).toContainText("Performance & Access Control");
+    await expect(section.getByText("Testing types")).toHaveCount(0);
+    await expect(section.getByText("hallucination detection")).toHaveCount(0);
+    await expect(section.getByText("Postman")).toBeVisible();
+    await expect(section.getByText("Swagger")).toBeVisible();
   });
 
   test("projects section is visible", async ({ page }) => {
     const section = page.locator("#projects");
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
-    await expect(section).toContainText("Hppy AI");
-    await expect(section).toContainText("Enterprise test plan");
-    await expect(section).toContainText("140+");
-    await expect(section).toContainText("Formulas validated");
-    await expect(section).toContainText("40+");
-    await expect(section).toContainText("faithfulness score");
     await expect(section).toContainText("Memorial Houston Medical");
     await expect(section).toContainText("EHR quality ownership");
     await expect(section).toContainText("5");
-    await expect(section).toContainText(
-      "roughly 150-700 defects found per module",
-    );
+    await expect(section).toContainText("roughly 150-700 defects per module");
     await expect(section).toContainText("Enterprise ERP QA");
     await expect(section).toContainText("15+");
+    await expect(section).toContainText("Hppy AI");
+    await expect(section).toContainText("140+");
+    await expect(section).toContainText("Formulas validated");
+    await expect(section).toContainText("40+");
+    await expect(section).toContainText(
+      "Each traced from architecture risk to acceptance criteria",
+    );
+    await expect(section).toContainText("Echologyx / Echotex");
+    await expect(section).toContainText("a checking role, not a lead role");
+    const memorial = section.getByRole("heading", {
+      name: "Memorial Houston Medical",
+    });
+    const enterprise = section.getByRole("heading", {
+      name: "Enterprise ERP QA",
+    });
+    const hppy = section.getByRole("heading", { name: "Hppy AI" });
+    await expect(memorial).toBeVisible();
+    await expect(enterprise).toBeVisible();
+    await expect(hppy).toBeVisible();
+    const memorialBox = await memorial.boundingBox();
+    const enterpriseBox = await enterprise.boundingBox();
+    const hppyBox = await hppy.boundingBox();
+    expect(memorialBox?.y ?? 0).toBeLessThan(enterpriseBox?.y ?? 0);
+    expect(enterpriseBox?.y ?? 0).toBeLessThan(hppyBox?.y ?? 0);
     await expect(section).toContainText("A/B Analytics QA");
     await expect(section).toContainText("QA and analytics checking");
     await expect(section).toContainText("160 hours");

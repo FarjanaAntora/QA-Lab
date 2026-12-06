@@ -34,7 +34,7 @@ test.describe("interactions", () => {
 
     await expect(
       experience.getByText(
-        "Sole QA for Memorial Houston Medical across five modules",
+        "Release validation, UAT and quality ownership",
         { exact: false },
       ),
     ).toHaveCount(0);
@@ -42,11 +42,17 @@ test.describe("interactions", () => {
     await firstRole.click();
 
     await expect(
-      experience.getByText(
-        "Sole QA for Memorial Houston Medical across five modules",
-        { exact: false },
-      ),
+      experience.getByText("Release validation, UAT and quality ownership", {
+        exact: false,
+      }),
     ).toBeVisible();
+    await expect(
+      experience.getByText("go/no-go verdict on releases", { exact: false }),
+    ).toBeVisible();
+    await expect(
+      experience.getByText("AI-assisted QA (supporting)", { exact: false }),
+    ).toBeVisible();
+    await expect(experience.getByText("FamilySearch")).toHaveCount(0);
   });
 
   test("how i think BOUNDARY mode updates the panel", async ({ page }) => {
@@ -164,7 +170,7 @@ test.describe("interactions", () => {
     await selected.scrollIntoViewIfNeeded();
 
     const interesting =
-      "The source was a physical object. Quality had to survive every step after the photograph.";
+      "I am designing the human-in-the-loop, AI-assisted validation workflow while the build is still in progress.";
 
     await expect(selected.getByText(interesting)).toHaveCount(0);
 

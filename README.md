@@ -228,11 +228,13 @@ Or use the npm script:
 npm run test:e2e
 ```
 
-Optional production smoke (against a deployed URL):
+Optional production smoke against the live deploy (skipped locally unless `PROD_URL` is set):
 
 ```bash
 PROD_URL=https://qa-lab-eight.vercel.app npx playwright test tests/production.spec.ts
 ```
+
+Without `PROD_URL`, those three production tests skip and print the same reason to the console.
 
 HTML report after a run:
 

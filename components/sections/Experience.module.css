@@ -93,6 +93,21 @@
   padding-top: 20px;
 }
 
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupHeading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+
 .responsibilities {
   margin: 0;
   padding-left: 18px;
@@ -119,4 +134,127 @@
   font-style: italic;
   line-height: var(--line-height-body);
   color: var(--color-accent-text);
+}
+
+.fieldReports {
+  margin-top: 64px;
+  min-width: 0;
+}
+
+.fieldReportsLabel {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+}
+
+.fieldReportsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fieldReportCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition:
+    border-color var(--theme-fade),
+    background-color var(--theme-fade),
+    color var(--theme-fade);
+}
+
+.fieldReportCard:hover {
+  border-color: var(--color-accent);
+  background: var(--color-bg-tertiary);
+}
+
+.fieldReportCardStatic {
+  cursor: default;
+}
+
+.fieldReportCardStatic:hover {
+  border-color: var(--color-border);
+  background: var(--color-bg-secondary);
+}
+
+.fieldReportHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fieldReportHead :global(.tag) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.fieldReportTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.fieldReportRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+}
+
+.fieldReportRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+
+.fieldReportKey {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.fieldReportValue {
+  margin: 0;
+  font-size: 14px;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .fieldReportsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .fieldReportRow {
+    grid-template-columns: minmax(7.5rem, 9.5rem) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldReportCard {
+    transition: none;
+  }
 }

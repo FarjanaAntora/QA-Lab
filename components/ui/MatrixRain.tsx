@@ -74,7 +74,6 @@ export default function MatrixRain({
     };
 
     const drawStill = () => {
-      const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       paintBackground();
 

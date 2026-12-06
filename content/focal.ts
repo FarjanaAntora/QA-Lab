@@ -1,3 +1,5 @@
+import { siteFacts } from "@/content/facts";
+
 export type FocalProject = {
   id: string;
   slug: string | null;
@@ -12,6 +14,7 @@ export type FocalProject = {
   highlight: string | null;
   judgment?: string;
   anchor?: string;
+  company?: string;
 };
 
 export const hppyFocal: FocalProject = {
@@ -19,35 +22,32 @@ export const hppyFocal: FocalProject = {
   slug: "healthscan-test-plan",
   label: "Focal project",
   title: "Hppy AI",
-  positioning:
-    "Enterprise test plan and live product QA. Some of it shipped. Some of it is still in flight.",
+  positioning: siteFacts.hppyTagline,
   summary:
-    "Hppy AI is a family of healthcare products — document intelligence, ClaimReady math, Hppy RX, and HppyFx. I owned the enterprise test plan: 88 stories and 23 epics, plus 140+ formulas. Four end-to-end journeys, ten gap categories, and 40+ cases added. A wrong extraction or an ungrounded number has real-world consequences.",
-  role: "Lead QA Engineer",
+    "Hppy AI is a family of healthcare products — document intelligence, ClaimReady AI, Hppy RX, and HppyFx. I owned the enterprise test plan: 88 stories and 23 epics, plus 140+ formulas. Four end-to-end journeys, ten gap categories, and 40+ cases added. Formula ground truth is the mathematics itself; acceptance thresholds follow international standards.",
+  role: "Lead SQA Engineer",
   metric: {
     value: "88 / 23",
     note: "user stories / epics in the test plan",
   },
   capabilities: [
     "Architecture-risk to acceptance-criteria across all 88 stories",
-    "OCR and LLM extraction stay on exact checks, with a person verifying the pull before it is written",
-    "Chat safety: hallucination, diagnosis refusal, isolation",
-    "Adversarial checks for access control and data leakage",
-    "Consent, entitlement, and audit completeness",
-    "End-to-end journeys across the patient document flow",
+    "Formula suite validated with computed expected values as ground truth",
+    "Acceptance thresholds follow international standards",
+    "Coverage across the platform's many compliance modules",
+    "Four end-to-end journeys; ten gap categories; 40+ cases added",
   ],
   technologies: [
     "Test Strategy",
     "API Testing",
     "AI Validation",
-    "GDPR Compliance",
     "Playwright",
     "Neo4j",
   ],
   highlight:
     "HealthScan plan adopted for MVP. Claim formula suite validated. HppyFx economics POC still in flight.",
   judgment:
-    "Under the counts: exact checks for extraction and formulas, and a faithfulness score for answers that have no single correct string.",
+    "Under the counts: formula expected values are computed, not judged, and thresholds follow international standards.",
   anchor: "#decision",
 };
 
@@ -99,7 +99,7 @@ export const mhmFocal: FocalProject = {
 export const mhmFigures = [
   {
     value: "5",
-    note: "modules, roughly 150-700 defects found per module",
+    note: siteFacts.memorialDefectsPerModule,
   },
 ] as const;
 
@@ -111,7 +111,7 @@ export const enterpriseErpFocal: FocalProject = {
   positioning:
     "Sole QA ownership across a multi-client ERP engagement. Fifteen-plus clients. One continuous platform.",
   summary:
-    "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. This is a separate platform from Memorial Houston Medical. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
+    "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
   role: "Sole QA / SQA Engineer",
   metric: {
     value: "15+",
@@ -143,10 +143,10 @@ export const abTestingFocal: FocalProject = {
   slug: null,
   label: "Selected work",
   title: "A/B Analytics QA",
-  positioning:
-    "QA and analytics checking for premium global brands.",
+  company: siteFacts.abCompany,
+  positioning: `${siteFacts.abCompany}. ${siteFacts.abCheckingPhrase}.`,
   summary:
-    "Reviewing and validating A/B tests, traffic analytics and web analytics for premium global brands — a checking role, not a leadership, requirements, documentation or design-approval role. Coverage included traffic and visitor analytics, user identification and tracking, acquisition analytics, experimentation, event and scroll-depth tracking, engagement and session duration, drop-off and exit analysis, behaviour analytics, journey and funnel analytics, session replay, and web/product analytics.",
+    `Reviewing and validating A/B tests, traffic analytics and web analytics for premium global brands — ${siteFacts.abCheckingPhrase}. Coverage included traffic and visitor analytics, user identification and tracking, acquisition analytics, experimentation, event and scroll-depth tracking, engagement and session duration, drop-off and exit analysis, behaviour analytics, journey and funnel analytics, session replay, and web/product analytics.`,
   role: "QA and analytics checking",
   metric: null,
   capabilities: [

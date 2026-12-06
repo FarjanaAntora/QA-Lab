@@ -1,4 +1,4 @@
-import { toolbox } from "@/content/toolbox";
+import { toolboxCategories } from "@/content/toolbox";
 import SectionLabel from "@/components/ui/SectionLabel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TechTag from "@/components/ui/TechTag";
@@ -24,30 +24,32 @@ export default function Toolbox() {
             <p className={styles.tierNote}>
               What the case studies are built with.
             </p>
-            <div className={styles.coreTags}>
-              {toolbox.core.map((item) => (
-                <TechTag key={item} label={item} size="default" />
-              ))}
-            </div>
           </div>
 
           <div className={`${styles.tier} ${styles.tierSupporting}`}>
             <p className={`text-label ${styles.tierLabel}`}>Also used</p>
             <p className={styles.tierNote}>Familiarity, not the main stack.</p>
-            <div className={styles.supportTags}>
-              {toolbox.supporting.map((item) => (
-                <TechTag key={item} label={item} size="compact" />
-              ))}
-            </div>
           </div>
         </div>
 
-        <p className={styles.types}>
-          <span className={`text-label ${styles.typesLabel}`}>
-            Testing types
-          </span>
-          {toolbox.testingTypes.join(" · ")}
-        </p>
+        <div className={styles.grid} data-testid="toolbox-grid">
+          {toolboxCategories.map((group) => (
+            <article key={group.category} className={styles.card}>
+              <h3 className={`text-label ${styles.cardLabel}`}>
+                {group.category}
+              </h3>
+              <div className={styles.tags}>
+                {group.items.map((item) => (
+                  <TechTag
+                    key={item.label}
+                    label={item.label}
+                    size={item.tier === "supporting" ? "compact" : "default"}
+                  />
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </ScrollReveal>
     </section>
   );
