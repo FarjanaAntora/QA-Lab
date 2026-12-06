@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-06T06:48:35.266Z",
+  "measuredAt": "2026-12-06T07:01:13.514Z",
   "playwright": {
     "listed": 62,
     "ciRunnable": 59,
@@ -23,12 +23,12 @@
     "repoUrl": "https://github.com/FarjanaAntora/QA-Lab",
     "actionsUrl": "https://github.com/FarjanaAntora/QA-Lab/actions",
     "latestWorkflowRun": {
-      "id": 47619736672,
-      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47619736672",
+      "id": 47620622974,
+      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47620622974",
       "status": "in_progress",
       "conclusion": null,
       "branch": "main",
-      "createdAt": "2026-12-06T06:48:19Z"
+      "createdAt": "2026-12-06T06:59:52Z"
     }
   },
   "axe": {
@@ -156,7 +156,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1060
+        "fcpMs": 1057
       },
       {
         "page": "home",
@@ -166,13 +166,13 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1058
+        "fcpMs": 1056
       },
       {
         "page": "case-study",
         "path": "/projects/healthscan-test-plan",
         "formFactor": "mobile",
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -192,11 +192,11 @@
         "page": "cv",
         "path": "/cv",
         "formFactor": "mobile",
-        "performance": 98,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 906
+        "fcpMs": 905
       },
       {
         "page": "cv",
@@ -206,11 +206,11 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 905
+        "fcpMs": 906
       }
     ]
   },
-  "updatedAt": "2026-12-06T06:48:35.266Z",
+  "updatedAt": "2026-12-06T07:01:13.514Z",
   "playwrightPassed": 59,
   "axeViolations": 6,
   "lighthouseLegacy": {
