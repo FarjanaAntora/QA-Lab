@@ -42,58 +42,47 @@ That's usually where the interesting bugs are.
 
 ## 🧰 My toolbox
 
+Hands-on tools only (matches the CV skills list):
+
 ### Automation
 
 * Playwright
 * Selenium
-* Cypress
-* Puppeteer
+* Pytest
 
-### API Testing
+### API & Data
 
 * Postman
 * Swagger / OpenAPI
-* REST APIs
+* SQL
+
+### CI / Process
+
+* GitHub Actions
+* GitLab CI
+* Jira
+* ClickUp
+* Notion
+* BrowserStack
+
+### AI-Assisted QA (supporting)
+
+* DeepEval
+* LangSmith
+
+### Languages
+
+* Python
+* JavaScript
+* C# (development background)
 
 ### Performance
 
-* Apache JMeter
+* JMeter (working knowledge only)
 
-### Security
+### Testing types
 
-* OWASP ZAP
-* Burp Suite
-
-### Development
-
-* Git
-* GitHub
-* CI/CD
-
-### Project & Test Management
-
-* Jira
-* ClickUp
-* Trello
-* Notion
-
-### Testing
-
-* Functional Testing
-* Regression Testing
-* Smoke Testing
-* Sanity Testing
-* Integration Testing
-* End to End Testing
-* Exploratory Testing
-* Black Box Testing
-* Gray Box Testing
-* API Testing
-* UI Testing
-* Performance Testing
-* Security Testing
-* Cross Browser Testing
-* A/B Testing
+* Functional · regression · exploratory · UAT · integration · mobile (iOS / Android) · multi-tenant isolation · RBAC · A/B analytics checking
 
 ## 🔬 What's inside the Lab?
 

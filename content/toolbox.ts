@@ -5,8 +5,8 @@ export type ToolboxData = {
 };
 
 /**
- * Weight only — every tool stays. Core is what the case studies lean on;
- * Also used is familiarity. Testing types stay a quiet line, not a skills wall.
+ * Hands-on tools only — matches the CV skills list.
+ * JMeter is working knowledge, not a core claim.
  */
 export const toolbox: ToolboxData = {
   core: [
@@ -15,28 +15,21 @@ export const toolbox: ToolboxData = {
     "Python",
     "Postman",
     "Swagger",
+    "Pytest",
     "GitHub Actions",
+    "GitLab CI",
     "SQL",
     "DeepEval",
     "LangSmith",
-    "LLM-as-judge",
-    "Hallucination detection",
+    "Jira",
+    "BrowserStack",
   ],
   supporting: [
-    "Cypress",
-    "Pytest",
     "JavaScript",
-    "TypeScript",
     "C#",
-    "GitLab CI",
-    "Jenkins",
-    "Docker",
-    "Git",
-    "JMeter",
-    "k6",
-    "OWASP ZAP",
-    "Burp Suite",
-    "BrowserStack",
+    "ClickUp",
+    "Notion",
+    "JMeter (working knowledge)",
   ],
   testingTypes: [
     "Functional",

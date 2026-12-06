@@ -99,7 +99,7 @@ export default function CvDocument() {
         </dl>
       </section>
 
-      <section className={styles.block}>
+      <section className={`${styles.block} ${styles.blockLast}`}>
         <h2 className={styles.sectionLabel}>Education</h2>
         <p className={styles.eduDegree}>
           {cvData.education.degree}
@@ -108,11 +108,6 @@ export default function CvDocument() {
         <p className={styles.eduMeta}>
           {cvData.education.university} · {cvData.education.year}
         </p>
-      </section>
-
-      <section className={`${styles.block} ${styles.blockLast}`}>
-        <h2 className={styles.sectionLabel}>References</h2>
-        <p className={styles.referencesNote}>{cvData.referencesNote}</p>
       </section>
     </article>
   );

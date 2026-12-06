@@ -114,13 +114,13 @@ export const projects: Project[] = [
       "Jira",
     ],
     summary:
-      "Sole QA ownership for a US hospital ERP spanning UIS, PIS, EHR, BMS, and Appointment Management. Echologyx and Echotex were the same company under different management, so this sits in one continuous ERP engagement: 15+ clients across 2 years. Patient identity stays in UIS and travels as an External ID. I covered functional, integration, and regression work, plus Selenium/Python automation for login, registration, and EHR.",
+      "Sole QA ownership for a US hospital ERP/EHR spanning UIS, PIS, EHR, BMS, and Appointment Management at GHIT. Patient identity stays in UIS and travels as an External ID — other modules reference it and do not copy the record. Private/public network segmentation and Zero Trust principles. Coverage was manual across the modules, plus a Selenium/Python regression suite for login, registration, and EHR.",
     problem:
       "Five modules share a patient without sharing a copy of that patient. If UIS identity and the External ID drift, clinical and operational records disagree. Quality has to prove the boundary, not just the screen.",
     approach: [
       "Functional, end-to-end, regression, and integration coverage followed the identity model: UIS holds the patient, other modules carry the External ID",
       "API and data validation where modules exchange the External ID instead of raw identity",
-      "Security and data-segregation checks on module isolation, with the patient record staying in UIS",
+      "Security and data-segregation checks on module isolation, private/public network segmentation, and Zero Trust principles",
       "The paths that move that patient: registration, clinical record, beds, and appointments",
       "Defect identification, documentation, and verification through Jira",
       "Python + Selenium regression on login, registration, and EHR, holding those paths as the modules changed",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     challenge:
       "Owning quality alone across a hospital platform. Coverage had to follow the identity model and the workflows that actually move patient data, not a catalogue of every possible click.",
     outcome:
-      "457+ defects per module, across five modules. 2,000+ total defects across the ERP, including API-level defects — the 2,000+ is the aggregate that per-module count rolls up into, not a second unrelated total. Selenium/Python regression held login, registration, and EHR paths in place as the modules changed.",
+      "Roughly 150–700 defects found per module across the five modules (approximate; exact Jira counts pending). Selenium/Python regression held login, registration, and EHR paths in place as the modules changed.",
     github: null,
   },
   {
@@ -142,8 +142,6 @@ export const projects: Project[] = [
     technologies: [
       "Manual Testing",
       "API Testing",
-      "Selenium",
-      "Python",
       "Postman",
       "Mobile Testing",
       "BrowserStack",
@@ -151,25 +149,22 @@ export const projects: Project[] = [
       "SQL",
     ],
     summary:
-      "SQA for Echologyx / Echotex across a shared ERP serving 15+ clients over about two years. Same company under different management — one continuous engagement, not two unrelated jobs. Coverage spanned API, functional, regression and integration work, with mobile checks on real devices and BrowserStack. Memorial Houston Medical sits inside this engagement as the deepest module-ownership case.",
+      "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. This is a separate platform from Memorial Houston Medical. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
     problem:
-      "A shared ERP serving many clients cannot be treated as one happy path. Each client configuration still has to hold on the same platform, and defects in identity, API, or module boundaries multiply across the portfolio.",
+      "A shared ERP serving many clients cannot be treated as one happy path. Each client configuration still has to hold on the same platform, and defects in API or module boundaries multiply across the portfolio.",
     approach: [
-      "Sole QA ownership across shared ERP modules for a multi-client portfolio",
+      "Sole QA ownership across 5 modules for a multi-client UK/EU portfolio",
       "API, functional, regression and integration coverage on a live enterprise platform",
+      "Client requirements, technical documentation (SRS and SOP), design approval, and QA",
       "Mobile testing on iOS and Android with real devices, DevTools and BrowserStack",
-      "Defect lifecycle in Jira with development teams; SRS and SOP documentation",
+      "Defect lifecycle in Jira; wrote most of the SOPs plus training materials (video and instruction manual)",
       "Continuous engagement across Echologyx and Echotex under different management",
     ],
     challenge:
-      "Owning quality alone across a multi-client ERP without losing the module boundaries, client configuration differences, or the paths that actually move patient and operational data.",
+      "Owning quality alone across a multi-client ERP without losing client configuration differences or the paths that actually move operational data.",
     outcome:
-      "2,000+ defects uncovered across the ERP, including its API — with Memorial Houston as the five-module ownership case inside the same engagement.",
+      "2,000+ defects uncovered across the ERP, including its API. A client showcased one of the instruction manuals under their own name.",
     github: null,
-    related: {
-      href: "/projects/mhm-ehr-qa",
-      label: "Memorial Houston Medical — the five-module ownership case",
-    },
   },
   {
     slug: "bd-government-qa",
@@ -182,10 +177,9 @@ export const projects: Project[] = [
     technologies: [
       "Selenium",
       "Postman",
-      "JMeter",
+      "JMeter (working knowledge)",
       "SQL",
       "Manual Testing",
-      "OWASP ZAP",
     ],
     summary:
       "QA delivery across multiple national-scale Bangladesh government systems: Satellite Billing Module, Bangladesh Rice Research Institute digital platform, and a national Conferencing Booking Portal — with a low tolerance for production defects.",
@@ -195,8 +189,7 @@ export const projects: Project[] = [
       "Risk-based test prioritisation - highest-impact flows tested first",
       "SQL database-level data integrity verification for billing accuracy",
       "API validation across all government service integrations",
-      "Performance and load testing for expected citizen traffic volumes",
-      "Security scanning for public-facing endpoints",
+      "Performance awareness for expected citizen traffic volumes (JMeter working knowledge)",
       "UAT coordination and formal sign-off processes",
     ],
     challenge:
@@ -218,10 +211,9 @@ export const projects: Project[] = [
       "DeepEval",
       "LangSmith",
       "GitHub Actions",
-      "Docker",
     ],
     summary:
-      "Playwright drives the user journey through a Page Object Model. DeepEval scores the model output for faithfulness, answer relevance, and hallucination rate. LangSmith traces the call chain. GitHub Actions runs smoke on pull request and the full regression nightly.",
+      "Internal Playwright + AI evaluation approach used on GHIT products (not a separate public GitHub repo). Playwright drives the user journey through a Page Object Model. DeepEval scores the model output for faithfulness, answer relevance, and hallucination rate. LangSmith traces the call chain. GitHub Actions runs smoke on pull request and the full regression nightly.",
     problem:
       'Most automation frameworks are built for deterministic software. When the system under test is an LLM, traditional assertion logic breaks down. The same input can produce different outputs. What does "pass" even mean?',
     approach: [
@@ -229,7 +221,6 @@ export const projects: Project[] = [
       "DeepEval for LLM output scoring - faithfulness, answer relevance, hallucination rate",
       "LangSmith for tracing LLM call chains and detecting output drift in production",
       "GitHub Actions CI pipeline with separate test tiers: smoke on PR, full regression nightly",
-      "Docker Compose for local environment setup",
     ],
     challenge:
       'Replacing binary pass/fail assertions with probabilistic quality thresholds. Instead of expect(response).toBe("exact string"), the framework uses expect(faithfulnessScore).toBeGreaterThan(0.85).',

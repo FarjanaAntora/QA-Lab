@@ -69,13 +69,13 @@ export const mhmFocal: FocalProject = {
   positioning:
     "EHR quality ownership. Five modules. One identity layer. Sole QA.",
   summary:
-    "Sole QA for a US hospital ERP spanning UIS, PIS, EHR, BMS, and Appointment Management. This is one continuous ERP engagement: Echologyx and Echotex were the same company under different management, and 15+ clients were served across those 2 years. Patient identity stays in UIS and travels as an External ID — five modules share a patient without copying the record. I covered functional and integration paths, identity-boundary security, API defects, and Selenium/Python regression for login, registration, and EHR.",
+    "Sole QA for a US hospital ERP/EHR at GHIT spanning UIS, PIS, EHR, BMS, and Appointment Management. Patient identity stays in UIS and travels as an External ID — five modules share a patient without copying the record. Private/public network segmentation and Zero Trust principles. Coverage was manual across the modules, plus Selenium/Python regression for login, registration, and EHR.",
   role: "Sole QA / SQA Engineer",
   metric: null,
   capabilities: [
     "Functional, end-to-end, and integration coverage followed the identity boundary: UIS holds the patient, other modules use the External ID",
     "API and data checks where the External ID crosses a boundary",
-    "Security and isolation on the identity model",
+    "Security and isolation on the identity model, with private/public network segmentation and Zero Trust principles",
     "Paths that move the patient across modules: registration, clinical record, beds, appointments",
     "Python + Selenium regression held login, registration, and EHR as the modules changed",
   ],
@@ -99,7 +99,7 @@ export const mhmFocal: FocalProject = {
 export const mhmFigures = [
   {
     value: "5",
-    note: "modules, 150-700 defects found per module",
+    note: "modules, roughly 150-700 defects found per module",
   },
 ] as const;
 
@@ -111,24 +111,23 @@ export const enterpriseErpFocal: FocalProject = {
   positioning:
     "Sole QA ownership across a multi-client ERP engagement. Fifteen-plus clients. One continuous platform.",
   summary:
-    "SQA for Echologyx / Echotex across a shared ERP serving 15+ clients over about two years. Same company under different management — one continuous engagement, not two unrelated jobs. Coverage spanned API, functional, regression and integration work, with mobile checks on real devices and BrowserStack. Memorial Houston Medical sits inside this engagement as the deepest module-ownership case.",
+    "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. This is a separate platform from Memorial Houston Medical. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
   role: "Sole QA / SQA Engineer",
   metric: {
     value: "15+",
     note: "clients served across about two years on one ERP engagement",
   },
   capabilities: [
-    "Sole QA ownership across shared ERP modules for a multi-client portfolio",
+    "Sole QA ownership across 5 modules for a multi-client UK/EU portfolio",
     "API, functional, regression and integration coverage on a live enterprise platform",
+    "Client requirements, technical documentation (SRS and SOP), design approval, and QA",
     "Mobile testing on iOS and Android with real devices, DevTools and BrowserStack",
-    "Defect lifecycle in Jira with development teams; SRS and SOP documentation",
+    "Defect lifecycle in Jira; wrote most of the SOPs plus training materials",
     "Continuous engagement across Echologyx and Echotex under different management",
   ],
   technologies: [
     "Manual Testing",
     "API Testing",
-    "Selenium",
-    "Python",
     "Postman",
     "Mobile Testing",
     "BrowserStack",
@@ -136,7 +135,7 @@ export const enterpriseErpFocal: FocalProject = {
     "SQL",
   ],
   highlight:
-    "2,000+ defects uncovered across the ERP, including its API — with Memorial Houston as the five-module ownership case inside the same engagement.",
+    "2,000+ defects uncovered across the ERP, including its API.",
 };
 
 export const abTestingFocal: FocalProject = {
@@ -147,38 +146,35 @@ export const abTestingFocal: FocalProject = {
   positioning:
     "QA and analytics checking for premium global brands.",
   summary:
-    "QA and analytics checking on A/B tests for premium global brands: checking experiments, traffic and web analytics, event tracking and user journeys.",
+    "Reviewing and validating A/B tests, traffic analytics and web analytics for premium global brands — a checking role, not a leadership, requirements, documentation or design-approval role. Coverage included traffic and visitor analytics, user identification and tracking, acquisition analytics, experimentation, event and scroll-depth tracking, engagement and session duration, drop-off and exit analysis, behaviour analytics, journey and funnel analytics, session replay, and web/product analytics.",
   role: "QA and analytics checking",
   metric: null,
   capabilities: [
-    "Each client brief was translated into the technical documentation before the experiment was built and tested",
-    "Technical documentation for experiment build and QA",
-    "Design approval workflow management",
-    "QA across the full lifecycle of each experiment, from the brief through UAT and cross-browser checks",
-    "Client-facing communication through to ship, in the same seat as the brief and the QA",
+    "Reviewing and validating A/B tests and experiment behaviour",
+    "Traffic, visitor and acquisition analytics checks",
+    "Event tracking, scroll depth, engagement and session-duration checks",
+    "Drop-off, exit, journey and funnel analytics validation",
+    "Session replay and web/product analytics checking",
   ],
   technologies: [
     "A/B Testing",
-    "Client Requirements Gathering",
-    "Technical Documentation",
-    "Design Approval Workflows",
-    "QA",
+    "Web Analytics",
+    "Event Tracking",
+    "Funnel Analytics",
+    "Session Replay",
     "Cross-Browser Testing",
-    "UAT",
-    "Test Case Design",
-    "Stakeholder Communication",
   ],
   highlight: null,
 };
 
 export const abContrasts = [
   {
-    value: "160+",
-    note: "defects found in one A/B testing engagement.",
+    value: "3",
+    note: "bugs in a test that took 160 hours to develop.",
   },
   {
-    value: "2",
-    note: "defects found in a separate 120-hour project, on a different system.",
+    value: "60",
+    note: "bugs in a test that took 2 hours to develop.",
   },
 ] as const;
 

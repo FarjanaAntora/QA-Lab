@@ -20,12 +20,12 @@ export const experience: ExperienceItem[] = [
     summary:
       "Lead SQA across healthcare, multi-tenant SaaS, booking, and government platforms — manual depth first, automation and AI-assisted QA as extensions.",
     responsibilities: [
-      "Sole QA for Memorial Houston Medical across five modules, with 150–700 defects found per module; validated data flows, forms, UI behaviour, API and SQL results",
-      "Multi-tenant SaaS testing for MHM and Healthcare RCM: tenant isolation, configuration, RBAC, and proof-of-concept client onboarding",
-      "Validated 140+ mathematical formulas for Hppy AI against ground truth and international-standard thresholds",
-      "Turned stable manual regression into Selenium/Python coverage for MHM; Playwright, Postman/Swagger, and CI health checks (GitHub Actions, GitLab CI)",
+      "Sole QA for Memorial Houston Medical across five modules (UIS, PIS, EHR, BMS, Appointment Management), with roughly 150–700 defects found per module; validated data flows, forms, UI behaviour, API and SQL results",
+      "Multi-tenant SaaS (Healthcare RCM): tenant isolation, configuration, RBAC, and proof-of-concept client onboarding",
+      "Validated 140+ mathematical formulas for Hppy AI against computed ground truth and international-standard thresholds",
+      "Turned stable manual regression into Selenium/Python coverage for Memorial Houston Medical; Playwright, Postman/Swagger, and CI health checks (GitHub Actions, GitLab CI)",
       "AI-assisted test preparation with Claude, human-verified end to end; DeepEval and LangSmith evaluation on Hppy AI products",
-      "Designing a human-in-the-loop AI validation workflow for FamilySearch manuscript digitisation; mentor junior QA engineers",
+      "Designing a human-in-the-loop AI validation workflow for a manuscript digitisation project; mentor junior QA engineers",
     ],
     technologies: [
       "Manual Testing",
@@ -49,13 +49,14 @@ export const experience: ExperienceItem[] = [
     companyShort: "Echologyx / Echotex",
     period: "Dec 2022 - Oct 2024",
     summary:
-      "One continuous ERP engagement across Echologyx / Echotex — 5 modules, 15+ clients over about two years, including Memorial Houston Medical.",
+      "Echologyx and Echotex are the same company under different management — one continuous ERP engagement: sole QA across 5 modules and 15+ UK/EU clients over about two years.",
     responsibilities: [
-      "Same company under different management; sole QA across UIS, PIS, EHR, BMS and Appointment Management",
+      "Sole QA owner of 5 modules of a multi-client enterprise ERP (separate from Memorial Houston Medical)",
       "Uncovered 2,000+ defects across the ERP, including its API",
+      "Ownership covered client requirements, SRS and SOP documentation, design approval, and QA — API, functional, regression and integration testing with Jira defect lifecycle management",
+      "Wrote most of the SOPs for the ERP modules plus SRS and test documentation, and created training materials (video and instruction manual); a client showcased one manual under their own name",
       "Mobile testing on iOS and Android with real devices, DevTools and BrowserStack",
-      "A/B tests and web analytics checking for global luxury and automotive brands — a checking role, not a lead role; 160+ defects in one engagement, 2 in a separate 120-hour project",
-      "SRS, SOP and test documentation; defect lifecycle in Jira with development teams",
+      "A/B tests and web analytics checking for global luxury and automotive brands — a checking role, not a lead role; a test that took 160 hours to develop had 3 bugs, and a test that took 2 hours to develop had 60 bugs",
     ],
     technologies: [
       "Manual Testing",
@@ -90,9 +91,9 @@ export const experience: ExperienceItem[] = [
     companyShort: "Quantanite",
     period: "Jan 2020 - Oct 2021",
     summary:
-      "Team management (team of 80), requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
+      "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
     responsibilities: [
-      "Team management across a team of 80",
+      "Managed and trained a team of 80",
       "Requirements analysis, QA oversight and quality reporting for international clients",
     ],
     technologies: ["Jira", "Excel", "Manual Testing"],

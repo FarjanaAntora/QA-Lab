@@ -37,7 +37,10 @@ test.describe("static CV page", () => {
     await expect(page.getByText("Referees")).toHaveCount(0);
     await expect(page.getByText("Ariful Islam")).toHaveCount(0);
     await expect(page.getByText("Sadia Ahmed")).toHaveCount(0);
-    await expect(page.getByText("References available on request.")).toBeVisible();
+    await expect(page.getByText("References available on request.")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "References" })).toHaveCount(0);
+    await expect(page.getByText("FamilySearch")).toHaveCount(0);
+    await expect(page.getByText("Nespresso")).toHaveCount(0);
     await expect(page.getByText("Claude Sonnet 4.6 / Opus 4.6 / GPT-5.4")).toHaveCount(
       0,
     );
@@ -104,7 +107,8 @@ test.describe("static CV page", () => {
     ).toBeVisible();
     await expect(page.getByText("Education")).toBeVisible();
     await expect(page.getByText("Key Achievements")).toBeVisible();
-    await expect(page.getByText("References available on request.")).toBeVisible();
+    await expect(page.getByText("References available on request.")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "References" })).toHaveCount(0);
     await expect(page.getByText("Referees")).toHaveCount(0);
   });
 });
