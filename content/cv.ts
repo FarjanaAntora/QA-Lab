@@ -30,7 +30,6 @@ export type CVData = {
   githubHref: string;
   linkedin: string;
   linkedinHref: string;
-  referencesNote: string;
   pdfHref: string;
   pdfDownloadName: string;
   experienceHeading: string;
@@ -53,7 +52,7 @@ export const cvData: CVData = {
   name: "Aktia Farjana Antora",
   title: CV_HEADLINE,
   specialty:
-    "Playwright E2E Automation · DeepEval · LangSmith · AI coding assistants (Claude, GPT) · CI/CD",
+    "Test strategy · UAT · release validation · API and data testing · automation",
   email: "farjana1319ontu@gmail.com",
   location: "Dhaka, Bangladesh",
   website: "qa-lab-eight.vercel.app",
@@ -62,7 +61,6 @@ export const cvData: CVData = {
   githubHref: GITHUB_URL,
   linkedin: "linkedin.com/in/aktia-farjana-antora",
   linkedinHref: LINKEDIN_URL,
-  referencesNote: "References available on request.",
   pdfHref: "/cv-antora.pdf",
   pdfDownloadName: "Aktia Farjana Antora.pdf",
   experienceHeading: "Experience",
@@ -73,33 +71,49 @@ export const cvData: CVData = {
       period: "Oct 2024 – Present",
       groups: [
         {
-          heading: "Manual and functional testing",
+          heading: "Release validation, UAT and quality ownership",
           bullets: [
-            "Memorial Houston Medical (US hospital platform): sole QA across five modules — manual testing plus a Selenium/Python regression suite for login, registration and EHR; 150–700 defects found per module; validated data flows, forms, UI behaviour and API and SQL results",
-            "Multi-tenant SaaS (MHM, Healthcare RCM): tested tenant data isolation, per-tenant configuration, configurability and role-based access control; supported a client tenant onboarded at proof-of-concept stage",
+            "Memorial Houston Medical (US hospital ERP/EHR): sole QA across UIS, PIS, EHR, BMS and Appointment Management — UIS holds patient identity and issues an External ID; other modules reference it and do not copy the record; private/public network segmentation and Zero Trust principles",
+            "Roughly 150–700 defects found per module across the five modules (approximate; exact Jira counts pending); validated data flows, forms, UI behaviour and API and SQL results",
+            "Multi-tenant SaaS (Healthcare RCM): tested tenant data isolation, per-tenant configuration, configurability and role-based access control; supported a client tenant onboarded at proof-of-concept stage",
             "Booking platform with an embedded third-party payment form and a middleware layer syncing with WordPress (booking numbers, seat counts): covered all-or-nothing package, charter and bulk bookings and payment through live and other channels",
             "Bangladesh government platforms (Satellite Billing, BRRI, Conferencing Portal): risk-based test coverage, SQL verification and UAT support",
-            "Validated 140+ formulas with computed expected values as ground truth for Hppy AI, against international-standard thresholds",
+            "Hppy AI (ClaimReady AI, Hppy RX, HppyFx): Lead QA — 88 user stories, 23 epics, 4 end-to-end journeys, 10 gap categories, 40+ cases added; validated 140+ formulas with computed expected values as ground truth against international-standard thresholds",
             "Wrote test plans, scenarios and test cases from requirements and acceptance criteria; owned defect reporting, severity and priority triage and retesting with developers",
           ],
         },
         {
-          heading: "Automation as an extension of manual coverage",
+          heading: "Production issue investigation and root-cause analysis",
+          bullets: [
+            "Memorial Houston appointment booking (15-minute slots, rescheduling, replacing a booked doctor) malfunctioned for users in the US; a VPN alone could not reproduce it; root cause was the US (Texas) vs Bangladesh time-zone difference that the code did not handle; validated the fix after developers corrected it",
+            "Ecoventura booking platform: a client could not see the holiday campaign; root cause was Safari cache behaviour; added Safari cache clearing to the test cases",
+          ],
+        },
+        {
+          heading: "API, data and access-control testing",
+          bullets: [
+            "API and SQL validation across Memorial Houston Medical module boundaries and Healthcare RCM tenant isolation",
+            "Postman and Swagger checks on service contracts; role-based access control and multi-tenant data isolation coverage",
+          ],
+        },
+        {
+          heading: "Automation and CI/CD",
           bullets: [
             "Turned stable manual regression cases into a Selenium/Python regression suite for Memorial Houston Medical (login, registration and EHR), so manual time goes to exploratory and new-feature testing",
-            "Scheduled CI/CD runs and server health checks (GitHub Actions, GitLab CI); Playwright automation on web projects; Postman and Swagger API checks",
+            "Scheduled CI/CD runs and server health checks (GitHub Actions, GitLab CI); Playwright automation on web projects",
           ],
         },
         {
-          heading: "AI-assisted test preparation, human-verified",
+          heading: "Functional and exploratory testing",
+          bullets: [
+            "Manual functional, regression and exploratory testing across healthcare, booking, multi-tenant SaaS and government platforms",
+          ],
+        },
+        {
+          heading: "AI-assisted QA (supporting only)",
           bullets: [
             "Use AI coding assistants (Claude, GPT) to draft test cases, test data and bug reports, then verify every output by hand: execute the tests, check the database and application output, review logs and error messages, capture screenshots, and validate API responses",
-          ],
-        },
-        {
-          heading: "AI-assisted QA (in progress)",
-          bullets: [
-            "Designing an AI-assisted, human-in-the-loop validation workflow for a manuscript digitisation project (FamilySearch) as QA Lead and Project Manager: agents draft checks from the requirements, observe test runs, and compare image-quality, metadata and cloud results against evidence, with a human making the final sign-off. Architecture is defined; components are under development",
+            "Designing an AI-assisted, human-in-the-loop validation workflow for a manuscript digitisation project as QA Lead and Project Manager: agents draft checks from the requirements, observe test runs, and compare image-quality, metadata and cloud results against evidence, with a human making the final sign-off. Architecture is defined; components are under development",
             "Evaluate LLM outputs on Hppy AI products with DeepEval, LangSmith and LLM-as-judge methods; mentor junior QA engineers",
           ],
         },
@@ -110,12 +124,13 @@ export const cvData: CVData = {
       company: "Echologyx / Echotex",
       period: "Dec 2022 – Oct 2024",
       bullets: [
-        "Same company under different management — one continuous ERP engagement spanning UIS, PIS, EHR, BMS and Appointment Management for 15+ clients across about two years, including Memorial Houston Medical",
-        "Sole QA owner of 5 ERP modules; uncovered 2,000+ defects across the ERP, including its API",
-        "API, functional, regression and integration testing across the multi-module platform; patient identity stays in UIS and travels as an External ID",
+        "Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs",
+        "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years) — a separate platform from Memorial Houston Medical",
+        "Uncovered 2,000+ defects across the ERP, including API-level defects",
+        "Ownership covered client requirements, technical documentation (SRS and SOP), design approval, and QA; API, functional, regression and integration testing with Jira defect lifecycle management",
+        "Wrote most of the SOPs for the ERP modules plus SRS and test documentation, and created training materials (video and instruction manual); a client showcased one manual under their own name",
         "Tested mobile applications on iOS and Android using real devices, browser developer tools and BrowserStack for wide device and browser coverage",
-        "Checked A/B tests and web analytics (tracking, event and funnel analytics, session behaviour) for global luxury and automotive brand clients — a checking role, not a lead role; 160+ defects in one engagement, and 2 defects in a separate 120-hour project",
-        "Wrote SRS, SOP and test documentation; managed the defect lifecycle in Jira with development teams",
+        "Checked A/B tests and web analytics (traffic and visitor analytics, user identification and tracking, acquisition analytics, experimentation, event and scroll-depth tracking, engagement and session duration, drop-off and exit analysis, behaviour analytics, journey and funnel analytics, session replay, web and product analytics) for global luxury and automotive brand clients — a checking role, not a lead role; a test that took 160 hours to develop had 3 bugs; a test that took 2 hours to develop had 60 bugs",
       ],
     },
     {
@@ -131,7 +146,7 @@ export const cvData: CVData = {
       company: "Quantanite",
       period: "Jan 2020 – Oct 2021",
       bullets: [
-        "Team management (team of 80), requirements analysis, QA oversight and quality reporting for international outsourcing clients",
+        "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients",
       ],
     },
     {
@@ -187,8 +202,8 @@ export const cvData: CVData = {
         "AI coding assistants (Claude, GPT) for drafting test cases, data and reports (human-verified) · DeepEval · LangSmith · LLM-as-judge · agent-based validation design (in progress)",
     },
     {
-      category: "Performance & Security",
-      items: "k6 · JMeter · OWASP ZAP · Burp Suite",
+      category: "Performance",
+      items: "JMeter (working knowledge)",
     },
     {
       category: "Languages & Process",

@@ -52,14 +52,17 @@ test.describe("sections", () => {
     await expect(section).toContainText("Memorial Houston Medical");
     await expect(section).toContainText("EHR quality ownership");
     await expect(section).toContainText("5");
-    await expect(section).toContainText("150-700 defects found per module");
+    await expect(section).toContainText(
+      "roughly 150-700 defects found per module",
+    );
     await expect(section).toContainText("Enterprise ERP QA");
     await expect(section).toContainText("15+");
     await expect(section).toContainText("A/B Analytics QA");
     await expect(section).toContainText("QA and analytics checking");
-    await expect(section).toContainText("160+");
-    await expect(section).toContainText("120-hour");
+    await expect(section).toContainText("160 hours");
+    await expect(section).toContainText("2 hours");
     await expect(section).toContainText("Different systems");
+    await expect(section).toContainText("2,000+ across five ERP modules");
     await expect(section).toContainText("IN PROGRESS");
     await expect(section.getByRole("img", { name: "Dior" })).toBeVisible();
     await expect(

@@ -17,14 +17,11 @@ export default function Projects() {
 
           <blockquote className={styles.framing}>
             <p>
-              Different systems. Different risks. Different outcomes. I have
-              found 160+ defects in one A/B test, 150–700 in a single ERP
-              module, and only 2 in a 120-hour project.
-            </p>
-            <p>
-              The counts are not in conflict. They are the context. The work
-              is not to make the bug count bigger. It is to make the risk
-              smaller.
+              Different systems. Different risks. Different outcomes. I&apos;ve
+              found 3 bugs in a test that took 160 hours to build, 60 in one
+              that took 2, and 2,000+ across five ERP modules. The numbers
+              aren&apos;t contradictory. They&apos;re context. My job is not to
+              make the bug count bigger. It&apos;s to make the risk smaller.
             </p>
           </blockquote>
         </ScrollReveal>
