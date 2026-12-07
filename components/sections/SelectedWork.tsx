@@ -342,10 +342,10 @@ const abAnalyticsProject: SelectedProject = {
   category: `${abTestingFocal.company ?? "Echologyx / Echotex"} · a checking role, not a lead role`,
   summary: abTestingFocal.summary,
   challenge:
-    "Two engagements on different systems produced very different defect counts. Neither one corrects the other — the quality work is reading the risk, not chasing a bigger number.",
+    "Two engagements on different systems produced very different defect counts. Neither one corrects the other - the quality work is reading the risk, not chasing a bigger number.",
   tested: abTestingFocal.capabilities,
   interesting:
-    "Echologyx / Echotex — a checking role, not a lead role. Client-facing checking on experiments, traffic, event tracking and user journeys for premium global brands.",
+    "Echologyx / Echotex - a checking role, not a lead role. Client-facing checking on experiments, traffic, event tracking and user journeys for premium global brands.",
 };
 
 export default function SelectedWork() {

@@ -37,7 +37,7 @@ function countListedTests() {
   const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`;
   const match = output.match(/Total:\s+(\d+)\s+tests/i);
   const listed = match ? Number(match[1]) : null;
-  const productionSkips = 3; // production.spec.ts — skip unless PROD_URL is set
+  const productionSkips = 3; // production.spec.ts - skip unless PROD_URL is set
   return {
     listed,
     ciRunnable:
@@ -236,7 +236,7 @@ async function main() {
       uniqueIds: axe.uniqueIds,
       byPage: axe.byPage,
       runs: axe.runs,
-      statement: `axe-core: ${axe.maxViolations} violation${axe.maxViolations === 1 ? "" : "s"} on home across ${THEMES.length} themes (${axe.uniqueIds.join(", ") || "none"}); 0 on the case-study and CV pages tested. Automated checks only — not a WCAG conformance claim.`,
+      statement: `axe-core: ${axe.maxViolations} violation${axe.maxViolations === 1 ? "" : "s"} on home across ${THEMES.length} themes (${axe.uniqueIds.join(", ") || "none"}); 0 on the case-study and CV pages tested. Automated checks only - not a WCAG conformance claim.`,
     },
     lighthouse: {
       pages: PAGES.map((p) => p.path),

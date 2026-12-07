@@ -56,7 +56,7 @@ export const manuscriptProject: SelectedProject & {
     { step: "CLOUD INTEGRITY", note: "Cloud checks" },
   ],
   challenge:
-    "The deliverable is a validated digital image, not a web screen. A fault can start at capture, quality gates, sync, metadata, or cloud integrity — and a human still has to sign off.",
+    "The deliverable is a validated digital image, not a web screen. A fault can start at capture, quality gates, sync, metadata, or cloud integrity - and a human still has to sign off.",
   tested: [
     "Whether capture and offline storage held the image before sync",
     "Whether image-quality checks caught bad frames before they moved on",

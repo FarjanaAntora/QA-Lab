@@ -44,7 +44,7 @@ def build() -> Path:
     pdf.set_font("Helvetica", "B", 18)
     pdf.cell(0, 8, "Aktia Farjana Antora", new_x="LMARGIN", new_y="NEXT")
     pdf.muted_line(
-        "Lead SQA Engineer. Manual testing first, with automation and AI-assisted QA."
+        "Lead SQA Engineer · Manual Testing & Test Design · Automation, API & AI-Assisted QA as Extensions"
     )
     pdf.muted_line(
         "farjana1319ontu@gmail.com | Dhaka, Bangladesh"
@@ -79,7 +79,7 @@ def build() -> Path:
             "Echologyx / Echotex",
             "Dec 2022 - Oct 2024",
             [
-                "Echologyx and Echotex are the same company under different management — one continuous ERP engagement.",
+                "Echologyx and Echotex are the same company under different management - one continuous ERP engagement.",
                 "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years); uncovered 2,000+ defects across the ERP, including its API.",
                 "A/B and web analytics checking role: a test that took 160 hours to develop had 3 bugs; a test that took 2 hours had 60 bugs.",
                 "API, functional, regression and integration testing; client requirements, SRS/SOP, design approval and QA",
@@ -139,15 +139,17 @@ def build() -> Path:
         "American International University Bangladesh | 2014 - 2018 | CGPA 3.65"
     )
 
-    pdf.section("Skills")
+    pdf.section("Technical Skills")
     for skill in [
-        "Automation: Playwright, Selenium, Pytest",
-        "API Testing: Postman, Swagger, REST API Automation",
-        "CI/CD & Engineering: GitHub Actions, GitLab CI, Git",
+        "Manual Testing: Functional · regression · exploratory · UAT · end-to-end · cross-browser · multi-tenant isolation and RBAC testing",
+        "Mobile Testing: iOS and Android on real devices · BrowserStack · browser DevTools device emulation",
+        "Test Design: Requirements analysis · test plans, scenarios and cases · boundary value analysis · equivalence partitioning · risk-based testing",
+        "Defect Management: Jira · ClickUp · Notion · severity and priority triage · root-cause discussion · retesting and closure",
+        "API & Data: Postman · Swagger · REST API validation · SQL data integrity checks",
+        "Automation (extension): Selenium (Python) · Playwright · Pytest · GitHub Actions · GitLab CI",
+        "AI-Assisted QA: Claude for drafting test cases, data and reports (human-verified) · DeepEval · LangSmith · LLM-as-judge · agent-based validation design (in progress)",
         "Performance: JMeter (working knowledge)",
-        "AI Testing: DeepEval, LangSmith, LLM-as-judge",
-        "Languages: Python, JavaScript, C#, SQL",
-        "Project tools: Jira, ClickUp, Notion, BrowserStack",
+        "Languages & Process: Python · JavaScript · C# (development background) · Agile/Scrum · SDLC · STLC",
     ]:
         pdf.bullet(skill)
 

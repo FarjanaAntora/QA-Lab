@@ -42,47 +42,43 @@ That's usually where the interesting bugs are.
 
 ## 🧰 My toolbox
 
-Hands-on tools only (matches the CV skills list):
+Matches the CV Technical Skills table:
 
-### Automation
+### Manual Testing
 
-* Playwright
-* Selenium
-* Pytest
+* Functional · regression · exploratory · UAT · end-to-end · cross-browser · multi-tenant isolation and RBAC testing
+
+### Mobile Testing
+
+* iOS and Android on real devices · BrowserStack · browser DevTools device emulation
+
+### Test Design
+
+* Requirements analysis · test plans, scenarios and cases · boundary value analysis · equivalence partitioning · risk-based testing
+
+### Defect Management
+
+* Jira · ClickUp · Notion · severity and priority triage · root-cause discussion · retesting and closure
 
 ### API & Data
 
-* Postman
-* Swagger / OpenAPI
-* SQL
+* Postman · Swagger · REST API validation · SQL data integrity checks
 
-### CI / Process
+### Automation (extension)
 
-* GitHub Actions
-* GitLab CI
-* Jira
-* ClickUp
-* Notion
-* BrowserStack
+* Selenium (Python) · Playwright · Pytest · GitHub Actions · GitLab CI
 
-### AI-Assisted QA (supporting)
+### AI-Assisted QA
 
-* DeepEval
-* LangSmith
-
-### Languages
-
-* Python
-* JavaScript
-* C# (development background)
+* Claude for drafting test cases, data and reports (human-verified) · DeepEval · LangSmith · LLM-as-judge · agent-based validation design (in progress)
 
 ### Performance
 
-* JMeter (working knowledge only)
+* JMeter (working knowledge)
 
-### Testing types
+### Languages & Process
 
-* Functional · regression · exploratory · UAT · integration · mobile (iOS / Android) · multi-tenant isolation · RBAC · A/B analytics checking
+* Python · JavaScript · C# (development background) · Agile/Scrum · SDLC · STLC
 
 ## 🔬 What's inside the Lab?
 

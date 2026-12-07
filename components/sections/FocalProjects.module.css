@@ -54,6 +54,11 @@
   color: var(--color-text-primary);
 }
 
+.status {
+  margin: 0 0 12px;
+  color: var(--color-accent-text);
+}
+
 .positioning {
   margin: 0 0 16px;
   font-size: 16px;

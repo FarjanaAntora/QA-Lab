@@ -67,8 +67,9 @@ function getAdjacentProjects(current: Project): {
 
 function statusLabel(status: Project["status"]): string | null {
   if (status === "coming-soon") return "IN PROGRESS";
+  if (status === "partly-shipped") return "IN PROGRESS · PARTLY SHIPPED";
   if (status === "delivered") return "DELIVERED";
-  // No generic LIVE — only badges the page copy supports.
+  // No generic LIVE - only badges the page copy supports.
   return null;
 }
 

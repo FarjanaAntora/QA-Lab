@@ -71,14 +71,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  align-items: center;
+  align-items: flex-start;
   align-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.tags :global(.tag) {
+.tags > * {
   max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {

@@ -16,6 +16,6 @@ export default async function CaseStudyTwitterImage({ params }: Props) {
     title: facts?.title ?? "Case study",
     positioning:
       facts?.positioning ??
-      "Case study from THE QA LAB — Aktia Farjana Antora.",
+      "Case study from THE QA LAB - Aktia Farjana Antora.",
   });
 }

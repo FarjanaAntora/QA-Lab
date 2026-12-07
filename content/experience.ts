@@ -26,58 +26,43 @@ export const experience: ExperienceItem[] = [
     companyShort: "GHIT",
     period: "Oct 2024 - Present",
     summary:
-      "Lead SQA across healthcare, multi-tenant SaaS, booking, and government platforms — manual depth first, automation and AI-assisted QA as extensions.",
+      "Lead SQA across healthcare, multi-tenant SaaS, booking, and government platforms - manual depth first, automation and AI-assisted QA as extensions.",
     groups: [
       {
-        heading: "Release validation, UAT and quality ownership",
+        heading: "Manual and functional testing",
         bullets: [
-          "Lead end-to-end QA, UAT and release validation across client-facing platforms: Memorial Houston Medical, multi-tenant healthcare SaaS, international booking portals and Bangladesh government systems.",
-          "Own QA release readiness and give the go/no-go verdict on releases.",
-          "Write test plans, scenarios and test cases from requirements and acceptance criteria; own defect reporting, severity and priority triage, and retesting.",
-          "Coordinate with developers, vendors, external teams and client teams, including across time zones, on government and international projects; train and mentor junior QA engineers.",
+          "Memorial Houston Medical (US hospital platform): sole QA across five modules (UIS, PIS, EHR, BMS, Appointment Management), tested manually with roughly 150-700 defects found per module; validated data flows, forms, UI behaviour and API and SQL results",
+          "Multi-tenant SaaS (Healthcare RCM): tested tenant data isolation, per-tenant configuration, configurability and role-based access control; supported a client tenant onboarded at proof-of-concept stage",
+          "Booking platform with an embedded third-party payment form and a middleware layer syncing with WordPress (booking numbers, seat counts): covered all-or-nothing package, charter and bulk bookings and payment through live and other channels",
+          "Bangladesh government platforms (Satellite Billing, BRRI, Conferencing Portal): risk-based test coverage, SQL verification and UAT support",
+          "Validated 140+ formulas for Hppy AI, using computed expected values as ground truth and international-standard thresholds",
+          "Wrote test plans, scenarios and test cases from requirements and acceptance criteria; owned defect reporting, severity and priority triage and retesting with developers",
         ],
       },
       {
-        heading: "Production issue investigation and root-cause analysis",
+        heading: "Automation as an extension of manual coverage",
         bullets: [
-          "Memorial Houston Medical: a reported scheduling malfunction in appointment booking (15-minute slots, rescheduling, replacing a booked doctor). A VPN alone could not reproduce it. Root cause: the US (Texas) vs Bangladesh time-zone difference, which the code did not handle. Validated the fix after the developers corrected it.",
-          "Ecoventura booking platform: a client could not see the holiday campaign. Root cause: Safari cache behaviour. Added Safari cache clearing to the test cases to prevent a repeat.",
+          "Turned stable manual regression cases into a Selenium/Python regression suite for Memorial Houston Medical covering login/authentication, patient registration and EHR, so manual time goes to exploratory and new-feature testing",
+          "Scheduled CI/CD runs and server health checks (GitHub Actions, GitLab CI); Playwright automation on web projects; Postman and Swagger API checks",
         ],
       },
       {
-        heading: "API, data and access-control testing",
+        heading: "AI-assisted test preparation, human-verified",
         bullets: [
-          "Memorial Houston Medical, five modules: roughly 150-700 defects found per module, with API and SQL verification.",
-          "Multi-tenant isolation and RBAC testing.",
-          "140+ formulas validated for Hppy AI, using computed expected values as ground truth.",
+          "Use Claude to draft test cases, test data and bug reports, then verify every output by hand: execute the tests, check the database and application output, review logs and error messages, capture screenshots, and validate API responses",
         ],
       },
       {
-        heading: "Automation and CI/CD",
+        heading: "AI-assisted QA (in progress)",
         bullets: [
-          "Selenium/Python regression suite for Memorial Houston Medical.",
-          "Playwright on web projects; Postman and Swagger API checks.",
-          "Scheduled CI/CD runs (GitHub Actions, GitLab CI) with a nightly pipeline health check on live products, including a proof-of-concept client deployment.",
-        ],
-      },
-      {
-        heading: "Functional and exploratory testing",
-        bullets: [
-          "Booking platform with an embedded payment form and a WordPress middleware layer (booking numbers, seat counts): all-or-nothing package, charter and bulk bookings, and payment through live and other channels.",
-          "Bangladesh government platforms (Satellite Billing, BRRI, Conferencing Portal): risk-based coverage, SQL verification and UAT support.",
-        ],
-      },
-      {
-        heading: "AI-assisted QA (supporting)",
-        bullets: [
-          "Claude used to draft test cases, test data and bug reports; every output verified by hand.",
-          "LLM output evaluation on Hppy AI with DeepEval, LangSmith and LLM-as-judge.",
+          "Designing an AI-assisted, human-in-the-loop validation workflow for a manuscript digitisation project as QA Lead and Project Manager: agents draft checks from the requirements, observe test runs, and compare image-quality, metadata and cloud results against evidence, with a human making the final sign-off. Architecture is defined; components are under development",
+          "Evaluate LLM outputs on Hppy AI products with DeepEval, LangSmith and LLM-as-judge methods; mentor junior QA engineers",
         ],
       },
     ],
     technologies: [
-      "Manual Testing",
-      "Selenium",
+      "Functional",
+      "Selenium (Python)",
       "Playwright",
       "Python",
       "Postman",
@@ -88,7 +73,7 @@ export const experience: ExperienceItem[] = [
       "Jira",
     ],
     highlight:
-      "Manual coverage first. Automation and AI-assisted checks extend that coverage — they do not replace it.",
+      "Manual coverage first. Automation and AI-assisted checks extend that coverage - they do not replace it.",
   },
   {
     id: "echologyx",
@@ -98,21 +83,19 @@ export const experience: ExperienceItem[] = [
     period: "Dec 2022 - Oct 2024",
     summary: `${siteFacts.echologyxNote} Sole QA across 5 modules and ${siteFacts.erpClientsFigure} UK/EU clients over about two years.`,
     responsibilities: [
-      "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years)",
-      `Uncovered ${siteFacts.erpDefectsFigure} defects across the ERP, including its API`,
-      "Ownership covered client requirements, technical documentation (SRS and SOP), design approval, and QA; API, functional, regression and integration testing with Jira defect lifecycle management",
-      "Wrote most of the SOPs for the ERP modules, plus SRS and test documentation",
-      "Created training materials (video and instruction manual); a client showcased one manual under their own name",
-      "Mobile testing on iOS and Android with real devices, DevTools and BrowserStack",
-      `A/B tests and web analytics checking for global luxury and automotive brands — ${siteFacts.abCheckingPhrase}; a test that took 160 hours to develop had 3 bugs, and a test that took 2 hours to develop had 60 bugs`,
+      "Echologyx and Echotex are the same company under different management",
+      "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years); uncovered 2,000+ defects across the ERP, including its API",
+      "Tested mobile applications on iOS and Android using real devices, browser developer tools and BrowserStack for wide device and browser coverage",
+      `Checked A/B tests and web analytics (tracking, event and funnel analytics, session behaviour) for global luxury and automotive brand clients - ${siteFacts.abCheckingPhrase}`,
+      "Wrote SRS, SOP and test documentation; managed the defect lifecycle in Jira with development teams",
     ],
     technologies: [
-      "Manual Testing",
-      "Mobile Testing",
+      "Functional",
+      "iOS and Android on real devices",
       "BrowserStack",
       "Postman",
       "Jira",
-      "SQL",
+      "SQL data integrity checks",
     ],
     highlight: siteFacts.echologyxErpSummary,
   },
@@ -123,12 +106,11 @@ export const experience: ExperienceItem[] = [
     companyShort: "Nordic",
     period: "Nov 2021 - Dec 2022",
     summary:
-      "QA testing and WordPress development for international agency clients.",
+      "QA testing and cross-browser validation for web applications, alongside WordPress development and client communication",
     responsibilities: [
-      "QA testing and WordPress development for international agency clients",
-      "Cross-browser and UI validation",
+      "QA testing and cross-browser validation for web applications, alongside WordPress development and client communication",
     ],
-    technologies: ["WordPress", "JavaScript", "Manual Testing"],
+    technologies: ["JavaScript", "Functional", "cross-browser"],
     highlight: null,
   },
   {
@@ -138,11 +120,11 @@ export const experience: ExperienceItem[] = [
     companyShort: "Quantanite",
     period: "Jan 2020 - Oct 2021",
     summary:
-      "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
+      "Team management (team of 80), requirements analysis, QA oversight and quality reporting for international outsourcing clients",
     responsibilities: [
-      "Managed and trained a team of 80, plus requirements analysis, QA oversight and quality reporting for international outsourcing clients.",
+      "Team management (team of 80), requirements analysis, QA oversight and quality reporting for international outsourcing clients",
     ],
-    technologies: ["Jira", "Excel", "Manual Testing"],
+    technologies: ["Jira", "Requirements analysis", "Functional"],
     highlight: null,
   },
   {
@@ -152,13 +134,12 @@ export const experience: ExperienceItem[] = [
     companyShort: "IPDC",
     period: "Jan 2018 - May 2019",
     summary:
-      "Built the Collateral Data Management System end to end in C# (.NET); created test environments and executed UAT.",
+      "Built the Collateral Data Management System end to end in C# (.NET); created test environments and executed UAT",
     responsibilities: [
-      "End-to-end development of Collateral Data Management System in C# (.NET)",
-      "Created test environments and executed UAT",
+      "Built the Collateral Data Management System end to end in C# (.NET); created test environments and executed UAT",
     ],
-    technologies: ["C#", ".NET", "SQL Server"],
+    technologies: ["C# (development background)", "UAT"],
     highlight:
-      "Full-stack C# development — the foundation for deep system understanding in QA.",
+      "Full-stack C# development - the foundation for deep system understanding in QA.",
   },
 ];

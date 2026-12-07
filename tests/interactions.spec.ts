@@ -33,26 +33,24 @@ test.describe("interactions", () => {
       .filter({ hasText: "Lead SQA Engineer" });
 
     await expect(
-      experience.getByText(
-        "Release validation, UAT and quality ownership",
-        { exact: false },
-      ),
+      experience.getByText("Manual and functional testing", { exact: false }),
     ).toHaveCount(0);
 
     await firstRole.click();
 
     await expect(
-      experience.getByText("Release validation, UAT and quality ownership", {
+      experience.getByText("Manual and functional testing", { exact: false }),
+    ).toBeVisible();
+    await expect(
+      experience.getByText("Multi-tenant SaaS (Healthcare RCM)", {
         exact: false,
       }),
     ).toBeVisible();
     await expect(
-      experience.getByText("go/no-go verdict on releases", { exact: false }),
-    ).toBeVisible();
-    await expect(
-      experience.getByText("AI-assisted QA (supporting)", { exact: false }),
+      experience.getByText("AI-assisted QA (in progress)", { exact: false }),
     ).toBeVisible();
     await expect(experience.getByText("FamilySearch")).toHaveCount(0);
+    await expect(experience.getByText("MHM, Healthcare RCM")).toHaveCount(0);
   });
 
   test("how i think BOUNDARY mode updates the panel", async ({ page }) => {
@@ -200,18 +198,39 @@ test.describe("interactions", () => {
     ).toBeVisible();
   });
 
-  test("case study prev/next chain includes ERP and wraps", async ({
+  test("case study prev/next chain is Memorial → ERP → Hppy → rest", async ({
     page,
   }) => {
-    await page.goto("/projects/enterprise-erp-qa");
-    await expect(page.getByRole("heading", { name: "Enterprise ERP QA" })).toBeVisible();
+    await page.goto("/projects/mhm-ehr-qa");
+    await expect(
+      page.getByRole("heading", {
+        name: "Memorial Houston Medical - EHR Quality Ownership",
+      }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("link", { name: /Enterprise ERP QA/i })
+      .last()
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Enterprise ERP QA" }),
+    ).toBeVisible();
     await expect(page.getByText("STATUS", { exact: true })).toHaveCount(0);
     await expect(page.getByText("LIVE", { exact: true })).toHaveCount(0);
+
+    await page
+      .getByRole("link", { name: /Hppy AI - Enterprise Test Plan/i })
+      .last()
+      .click();
+    await expect(
+      page.getByRole("heading", { name: /Hppy AI/ }),
+    ).toBeVisible();
 
     await page
       .getByRole("link", {
         name: /Bangladesh Government Systems - QA Portfolio/i,
       })
+      .last()
       .click();
     await expect(page.getByText("DELIVERED", { exact: true })).toBeVisible();
 
@@ -223,11 +242,15 @@ test.describe("interactions", () => {
     await expect(page.getByText("LIVE", { exact: true })).toHaveCount(0);
 
     await page
-      .getByRole("link", { name: /Hppy AI - Enterprise Test Plan/i })
+      .getByRole("link", {
+        name: /Memorial Houston Medical - EHR Quality Ownership/i,
+      })
       .last()
       .click();
     await expect(
-      page.getByRole("heading", { name: /Hppy AI/ }),
+      page.getByRole("heading", {
+        name: "Memorial Houston Medical - EHR Quality Ownership",
+      }),
     ).toBeVisible();
   });
 

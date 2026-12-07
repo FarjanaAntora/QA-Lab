@@ -4,7 +4,7 @@ import { CV_HEADLINE } from "@/content/cv";
 import { siteFacts } from "@/content/facts";
 import { absoluteUrl } from "@/lib/site";
 
-const title = `CV | ${siteFacts.name} — ${CV_HEADLINE}`;
+const title = `CV | ${siteFacts.name} - ${CV_HEADLINE}`;
 const description = CV_HEADLINE;
 
 export const metadata: Metadata = {

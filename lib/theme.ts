@@ -12,6 +12,14 @@ export const THEME_LABELS: Record<Theme, string> = {
   aurora: "Aurora",
 };
 
+/** Portrait mode chip labels (uppercase). */
+export const THEME_MODE_LABELS: Record<Theme, string> = {
+  dark: "MODE: DARK",
+  "bottle-green": "MODE: GREEN",
+  light: "MODE: LIGHT",
+  aurora: "MODE: AURORA",
+};
+
 export function isTheme(value: string | null | undefined): value is Theme {
   return THEMES.some((theme) => theme === value);
 }

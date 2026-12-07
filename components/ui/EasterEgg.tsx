@@ -23,7 +23,7 @@ export default function EasterEgg() {
   const [scrambled, setScrambled] = useState<string | null>(null);
   const hideTimer = useRef<number | null>(null);
 
-  // Derive display during render — no setState when glitch turns off.
+  // Derive display during render - no setState when glitch turns off.
   const display = glitch ? (scrambled ?? GLITCH_LINE) : GLITCH_LINE;
 
   useEffect(() => {

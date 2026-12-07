@@ -25,6 +25,9 @@ function FocalHeader({ project }: { project: FocalProject }) {
     <>
       <p className={`text-label ${styles.label}`}>{project.label}</p>
       <h3 className={`text-h2 ${styles.title}`}>{project.title}</h3>
+      {project.status ? (
+        <p className={`text-label ${styles.status}`}>{project.status}</p>
+      ) : null}
       <p className={styles.positioning}>{project.positioning}</p>
       <p className={styles.summary}>{project.summary}</p>
       <p className={`text-label ${styles.role}`}>{project.role}</p>
@@ -166,7 +169,10 @@ export default function FocalProjects() {
   return (
     <div className={styles.stack}>
       <ScrollReveal>
-        <article className={`${styles.focal} ${styles.focalSplit}`}>
+        <article
+          id={mhmFocal.id}
+          className={`${styles.focal} ${styles.focalSplit}`}
+        >
           <div className={styles.copy}>
             <FocalHeader project={mhmFocal} />
             <FigureStack
@@ -191,7 +197,10 @@ export default function FocalProjects() {
       </ScrollReveal>
 
       <ScrollReveal>
-        <article className={`${styles.focal} ${styles.focalEditorial}`}>
+        <article
+          id={enterpriseErpFocal.id}
+          className={`${styles.focal} ${styles.focalEditorial}`}
+        >
           <div className={styles.copy}>
             <FocalHeader project={enterpriseErpFocal} />
             {enterpriseErpFocal.metric ? (
@@ -221,7 +230,10 @@ export default function FocalProjects() {
       </ScrollReveal>
 
       <ScrollReveal>
-        <article className={`${styles.focal} ${styles.focalEditorial}`}>
+        <article
+          id={hppyFocal.id}
+          className={`${styles.focal} ${styles.focalEditorial}`}
+        >
           <div className={styles.copy}>
             <FocalHeader project={hppyFocal} />
             <ul className={styles.capabilities}>

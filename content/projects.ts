@@ -1,6 +1,11 @@
 import { getCaseStudyFacts, siteFacts } from "@/content/facts";
 
-export type ProjectStatus = "live" | "coming-soon" | "delivered" | null;
+export type ProjectStatus =
+  | "live"
+  | "coming-soon"
+  | "partly-shipped"
+  | "delivered"
+  | null;
 
 export type Project = {
   slug: string;
@@ -34,59 +39,6 @@ const hppyFacts = getCaseStudyFacts("healthscan-test-plan");
 
 export const projects: Project[] = [
   {
-    slug: "healthscan-test-plan",
-    title: hppyFacts?.title ?? "Hppy AI - Enterprise Test Plan",
-    tagline: siteFacts.hppyTagline,
-    role: "Lead SQA Engineer",
-    status: null,
-    category: "Test Strategy",
-    technologies: [
-      "Test Strategy",
-      "Neo4j",
-      "API Testing",
-      "AI Validation",
-      "Playwright",
-    ],
-    summary:
-      "Comprehensive test plan for a healthcare AI document intelligence platform — architecture-risk traceability across 88 stories, covering OCR pipelines, LLM extraction validation, human-in-the-loop verification, consent compliance, and entitlement gating.",
-    problem:
-      "The system processes real patient medical records using AI. A wrong extraction or an ungrounded number has real-world consequences. Standard QA approaches were insufficient.",
-    approach: [
-      "Architecture-risk to acceptance-criteria traceability matrix for all 88 stories",
-      "Adversarial security test suite: cross-user isolation, JWT tampering, Cypher injection via chat",
-      "AI chat safety scenarios: hallucination, diagnosis refusal, cross-user data leakage",
-      "Audit log completeness verification for every write event type",
-      "4 end-to-end journey tests covering the complete patient flow",
-      "Compliance coverage across the platform's many compliance modules",
-    ],
-    challenge:
-      "Formula results have a correct value that can be computed. Acceptance thresholds follow international standards. The rest of the platform still has many compliance modules to cover.",
-    outcome:
-      "Identified 10 gap categories in the original plan and added 40+ test cases. Validated 140+ formulas with computed expected values as ground truth. The engineering team used this plan for the MVP launch.",
-    github: null,
-    decision: {
-      title: "When there is no exact answer",
-      related: {
-        href: "/projects/playwright-ai-qa-framework",
-        label: "Playwright + AI Evaluation Framework",
-      },
-      steps: [
-        {
-          label: "Ground truth",
-          body: "For formulas, ground truth is the mathematics itself. Expected values are computed, not judged.",
-        },
-        {
-          label: "Thresholds",
-          body: "Acceptance thresholds follow international standards. Specific standard names are not listed here.",
-        },
-        {
-          label: "Compliance",
-          body: "The platform has many compliance modules. Coverage follows the same risk-to-acceptance trace used for the 88 stories and 23 epics.",
-        },
-      ],
-    },
-  },
-  {
     slug: "mhm-ehr-qa",
     title: "Memorial Houston Medical - EHR Quality Ownership",
     tagline: "Sole QA engineer. Five modules. One identity layer.",
@@ -94,20 +46,17 @@ export const projects: Project[] = [
     status: null,
     category: "Healthcare ERP",
     technologies: [
-      "Selenium",
-      "Python",
-      "API Testing",
-      "Regression Testing",
-      "Functional Testing",
-      "Integration Testing",
-      "EHR",
-      "Healthcare ERP",
-      "Data Validation",
-      "Security Testing",
+      "Selenium (Python)",
+      "Functional",
+      "regression",
+      "end-to-end",
+      "REST API validation",
+      "SQL data integrity checks",
       "Jira",
+      "Python",
     ],
     summary:
-      "Sole QA ownership for a US hospital ERP/EHR spanning UIS, PIS, EHR, BMS, and Appointment Management at GHIT. Patient identity stays in UIS and travels as an External ID — other modules reference it and do not copy the record. Private/public network segmentation and Zero Trust principles. Coverage was manual across the modules, plus a Selenium/Python regression suite for login, registration, and EHR.",
+      "Sole QA ownership for a US hospital ERP/EHR spanning UIS, PIS, EHR, BMS, and Appointment Management at GHIT. Patient identity stays in UIS and travels as an External ID - other modules reference it and do not copy the record. Private/public network segmentation and Zero Trust principles. Manual testing across the modules, plus a Selenium/Python regression suite covering login/authentication, patient registration and EHR.",
     problem:
       "Five modules share a patient without sharing a copy of that patient. If UIS identity and the External ID drift, clinical and operational records disagree. Quality has to prove the boundary, not just the screen.",
     approach: [
@@ -116,12 +65,12 @@ export const projects: Project[] = [
       "Security and data-segregation checks on module isolation, private/public network segmentation, and Zero Trust principles",
       "The paths that move that patient: registration, clinical record, beds, and appointments",
       "Defect identification, documentation, and verification through Jira",
-      "Python + Selenium regression on login, registration, and EHR, holding those paths as the modules changed",
+      "Selenium/Python regression suite covering login/authentication, patient registration and EHR",
     ],
     challenge:
       "Owning quality alone across a hospital platform. Coverage had to follow the identity model and the workflows that actually move patient data, not a catalogue of every possible click.",
     outcome:
-      "Roughly 150–700 defects found per module across the five modules (approximate; exact Jira counts pending). Selenium/Python regression held login, registration, and EHR paths in place as the modules changed.",
+      "Roughly 150-700 defects found per module. Manual testing across modules plus a Selenium/Python regression suite covering login/authentication, patient registration and EHR.",
     fieldNote: {
       id: "field-report",
       title: "Field report: the booking that broke across time zones",
@@ -138,16 +87,17 @@ export const projects: Project[] = [
     status: null,
     category: "Enterprise ERP",
     technologies: [
-      "Manual Testing",
-      "API Testing",
+      "Functional",
+      "regression",
       "Postman",
-      "Mobile Testing",
+      "REST API validation",
+      "SQL data integrity checks",
+      "iOS and Android on real devices",
       "BrowserStack",
       "Jira",
-      "SQL",
     ],
     summary:
-      "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management — one continuous engagement, not two unrelated jobs. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
+      "SQA for Echologyx / Echotex across a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years). Echologyx and Echotex are the same company under different management - one continuous engagement, not two unrelated jobs. Sole QA owner of 5 modules. Ownership covered client requirements, SRS and SOP documentation, design approval, and QA.",
     problem:
       "A shared ERP serving many clients cannot be treated as one happy path. Each client configuration still has to hold on the same platform, and defects in API or module boundaries multiply across the portfolio.",
     approach: [
@@ -165,6 +115,65 @@ export const projects: Project[] = [
     github: null,
   },
   {
+    slug: "healthscan-test-plan",
+    title: hppyFacts?.title ?? "Hppy AI - Enterprise Test Plan",
+    tagline: siteFacts.hppyTagline,
+    role: "Lead SQA Engineer",
+    status: "partly-shipped",
+    category: "Test Strategy",
+    technologies: [
+      "risk-based testing",
+      "REST API validation",
+      "Playwright",
+      "DeepEval",
+      "LangSmith",
+      "LLM-as-judge",
+    ],
+    summary:
+      "Enterprise test plan for Hppy AI - ClaimReady AI, Hppy RX and HppyFx, with document intelligence as a shared capability. Architecture-risk traceability across 88 stories, covering OCR pipelines, LLM extraction validation, human-in-the-loop verification, consent compliance, and entitlement gating.",
+    problem:
+      "The system processes real patient medical records using AI. A wrong extraction or an ungrounded number has real-world consequences. Standard QA approaches were insufficient.",
+    approach: [
+      "Architecture-risk to acceptance-criteria traceability matrix for all 88 stories",
+      "Adversarial security test suite: cross-user isolation, JWT tampering, Cypher injection via chat",
+      "AI chat safety scenarios: hallucination, diagnosis refusal, cross-user data leakage",
+      "Audit log completeness verification for every write event type",
+      "4 end-to-end journey tests covering the complete patient flow",
+      "Compliance coverage across the platform's many compliance modules",
+    ],
+    challenge:
+      "Formula results have a correct value that can be computed. Acceptance thresholds follow international standards. The rest of the platform still has many compliance modules to cover.",
+    outcome:
+      "Identified 10 gap categories in the original plan and added 40+ test cases. 140+ formulas validated, using computed expected values as ground truth and international-standard thresholds. The engineering team used this plan for the MVP launch.",
+    github: null,
+    decision: {
+      // OWNER TO ADD: one failure or reversed decision
+      title: "How I decided what correct means",
+      related: {
+        href: "/projects/playwright-ai-qa-framework",
+        label: "Playwright + AI Evaluation Framework",
+      },
+      steps: [
+        {
+          label: "Risk",
+          body: "An AI answer can be medically plausible and still unsupported; formulas must be exactly right.",
+        },
+        {
+          label: "Decision",
+          body: "Split deterministic verification (formulas) from semantic evaluation (grounding, relevance, hallucination, diagnosis refusal, cross-user isolation) because they need different kinds of test.",
+        },
+        {
+          label: "Evidence",
+          body: "For formulas the ground truth is the mathematics, so expected values are computed rather than judged; acceptance thresholds follow international standards; the platform has many compliance modules, each with its own checks.",
+        },
+        {
+          label: "What it changes",
+          body: "The quality gate means something specific instead of a generic pass.",
+        },
+      ],
+    },
+  },
+  {
     slug: "bd-government-qa",
     title: "Bangladesh Government Systems - QA Portfolio",
     tagline:
@@ -173,14 +182,15 @@ export const projects: Project[] = [
     status: "delivered",
     category: "Government / GovTech",
     technologies: [
-      "Selenium",
+      "risk-based testing",
       "Postman",
+      "SQL data integrity checks",
+      "UAT",
       "JMeter (working knowledge)",
-      "SQL",
-      "Manual Testing",
+      "Functional",
     ],
     summary:
-      "QA delivery across multiple national-scale Bangladesh government systems: Satellite Billing Module, Bangladesh Rice Research Institute digital platform, and a national Conferencing Booking Portal — with a low tolerance for production defects.",
+      "QA delivery across multiple national-scale Bangladesh government systems: Satellite Billing Module, Bangladesh Rice Research Institute digital platform, and a national Conferencing Booking Portal - with a low tolerance for production defects.",
     problem:
       "Government systems serve millions of citizens. An outage or a wrong figure is visible to the public, not only to the team. Each system had its own compliance rules and its own release window.",
     approach: [
@@ -208,6 +218,7 @@ export const projects: Project[] = [
       "Python",
       "DeepEval",
       "LangSmith",
+      "LLM-as-judge",
       "GitHub Actions",
     ],
     summary:
@@ -227,7 +238,7 @@ export const projects: Project[] = [
     github: null,
     related: {
       href: "/projects/healthscan-test-plan#decision",
-      label: "Hppy AI — the decision this gate is for",
+      label: "Hppy AI - the decision this gate is for",
     },
-  },
+  }
 ];

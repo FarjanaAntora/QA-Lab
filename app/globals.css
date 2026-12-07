@@ -53,6 +53,37 @@ html[data-theme="dark"] {
   --color-glitch-b: #3d9b6e;
   --theme-swatch: #0c0f14;
   --theme-swatch-border: #6a8f9c;
+
+  /* Portrait stage - near page bg (#0c0f14); subtle lift only behind head */
+  --portrait-stage-base: #0e1218;
+  --portrait-stage-glow: #121820;
+  --portrait-stage-mid: #0f141b;
+  --portrait-glow-opacity: 0.7;
+  --portrait-rim-color: #b8c8dc;
+  --portrait-rim-opacity: 0.13;
+  --portrait-rim-blur: 10px;
+  --portrait-grain: color-mix(in srgb, #ffffff 3%, transparent);
+  --portrait-vignette: color-mix(in srgb, #05070c 50%, transparent);
+  --portrait-subject-brightness: 1.03;
+  --portrait-subject-contrast: 1.03;
+  --portrait-caption: var(--color-text-muted);
+  --portrait-chip-bg: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
+  --portrait-chip-border: var(--color-border);
+  --portrait-chip-text: var(--color-accent-text);
+  --portrait-bokeh-a: transparent;
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
 }
 
 html[data-theme="bottle-green"] {
@@ -98,6 +129,36 @@ html[data-theme="bottle-green"] {
   --color-glitch-b: #3d8f6a;
   --theme-swatch: #0e221b;
   --theme-swatch-border: #c4a35a;
+
+  --portrait-stage-base: #07110d;
+  --portrait-stage-glow: #0a1611;
+  --portrait-stage-mid: #08130f;
+  --portrait-glow-opacity: 0.65;
+  --portrait-rim-color: #9a8a62;
+  --portrait-rim-opacity: 0.12;
+  --portrait-rim-blur: 10px;
+  --portrait-grain: color-mix(in srgb, #e8d9b0 3%, transparent);
+  --portrait-vignette: color-mix(in srgb, #03110c 55%, transparent);
+  --portrait-subject-brightness: 1.02;
+  --portrait-subject-contrast: 1.03;
+  --portrait-caption: var(--color-text-muted);
+  --portrait-chip-bg: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
+  --portrait-chip-border: var(--color-border);
+  --portrait-chip-text: var(--color-accent-text);
+  --portrait-bokeh-a: color-mix(in srgb, #9a8a62 8%, transparent);
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
 }
 
 html[data-theme="light"] {
@@ -143,6 +204,32 @@ html[data-theme="light"] {
   --color-glitch-b: #b45309;
   --theme-swatch: #f7f6f2;
   --theme-swatch-border: #16382c;
+
+  /* Neutral cool stone panel - ~7.4% darker than page bg #f7f6f2 */
+  --portrait-stage-base: #edeeee;
+  --portrait-stage-glow: #eeefef;
+  --portrait-stage-mid: #e6e7e7;
+  --portrait-glow-opacity: 1;
+  --portrait-rim-color: #4a4a4c;
+  --portrait-rim-opacity: 0.12;
+  --portrait-rim-blur: 8px;
+  --portrait-grain: color-mix(in srgb, #1c1b18 3%, transparent);
+  --portrait-vignette: color-mix(in srgb, #b8babd 28%, transparent);
+  --portrait-subject-brightness: 1.01;
+  --portrait-subject-contrast: 1.02;
+  --portrait-caption: var(--color-text-muted);
+  --portrait-chip-bg: color-mix(in srgb, var(--color-bg-secondary) 92%, transparent);
+  --portrait-chip-border: var(--color-border-strong);
+  --portrait-chip-text: var(--color-accent-text);
+  --portrait-bokeh-a: transparent;
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: linear-gradient(
+    180deg,
+    var(--portrait-stage-glow) 0%,
+    var(--portrait-stage-base) 42%,
+    var(--portrait-stage-mid) 100%
+  );
 }
 
 html[data-theme="aurora"] {
@@ -188,6 +275,118 @@ html[data-theme="aurora"] {
   --color-glitch-b: #2dd4bf;
   --theme-swatch: #0c0a1f;
   --theme-swatch-border: #a78bfa;
+
+  --portrait-stage-base: #0a0818;
+  --portrait-stage-glow: #0c0a1f;
+  --portrait-stage-mid: #0b091a;
+  --portrait-glow-opacity: 0.7;
+  --portrait-rim-color: #8b74c9;
+  --portrait-rim-opacity: 0.16;
+  --portrait-rim-blur: 12px;
+  --portrait-grain: color-mix(in srgb, #f4f1ff 3%, transparent);
+  --portrait-vignette: color-mix(in srgb, #050314 50%, transparent);
+  --portrait-subject-brightness: 1.03;
+  --portrait-subject-contrast: 1.03;
+  --portrait-caption: var(--color-text-muted);
+  --portrait-chip-bg: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
+  --portrait-chip-border: var(--color-border);
+  --portrait-chip-text: var(--color-accent-text);
+  /* ~25% lower opacity, ~15-20% desaturated vs prior violet/coral/amber */
+  --portrait-bokeh-a: color-mix(in srgb, #8f7cc4 24%, transparent);
+  --portrait-bokeh-b: color-mix(in srgb, #d48a96 19%, transparent);
+  --portrait-bokeh-c: color-mix(in srgb, #d4a84a 12%, transparent);
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
+}
+
+/* Portrait stage palettes - inactive layers keep their own colours
+   during cross-fade. Add a future theme by copying a token block. */
+[data-portrait-theme="dark"] {
+  --portrait-stage-base: #0e1218;
+  --portrait-stage-glow: #121820;
+  --portrait-stage-mid: #0f141b;
+  --portrait-glow-opacity: 0.7;
+  --portrait-bokeh-a: transparent;
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
+}
+
+[data-portrait-theme="bottle-green"] {
+  --portrait-stage-base: #07110d;
+  --portrait-stage-glow: #0a1611;
+  --portrait-stage-mid: #08130f;
+  --portrait-glow-opacity: 0.65;
+  --portrait-bokeh-a: color-mix(in srgb, #9a8a62 8%, transparent);
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
+}
+
+[data-portrait-theme="light"] {
+  --portrait-stage-base: #edeeee;
+  --portrait-stage-glow: #eeefef;
+  --portrait-stage-mid: #e6e7e7;
+  --portrait-glow-opacity: 1;
+  --portrait-bokeh-a: transparent;
+  --portrait-bokeh-b: transparent;
+  --portrait-bokeh-c: transparent;
+  --portrait-stage-fill: linear-gradient(
+    180deg,
+    var(--portrait-stage-glow) 0%,
+    var(--portrait-stage-base) 42%,
+    var(--portrait-stage-mid) 100%
+  );
+}
+
+[data-portrait-theme="aurora"] {
+  --portrait-stage-base: #0a0818;
+  --portrait-stage-glow: #0c0a1f;
+  --portrait-stage-mid: #0b091a;
+  --portrait-glow-opacity: 0.7;
+  --portrait-bokeh-a: color-mix(in srgb, #8f7cc4 24%, transparent);
+  --portrait-bokeh-b: color-mix(in srgb, #d48a96 19%, transparent);
+  --portrait-bokeh-c: color-mix(in srgb, #d4a84a 12%, transparent);
+  --portrait-stage-fill: radial-gradient(
+    120% 80% at 50% 28%,
+    color-mix(
+      in srgb,
+      var(--portrait-stage-glow) calc(var(--portrait-glow-opacity) * 100%),
+      var(--portrait-stage-base)
+    )
+      0%,
+    var(--portrait-stage-mid) 48%,
+    var(--portrait-stage-base) 100%
+  );
 }
 
 :root {

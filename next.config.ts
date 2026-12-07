@@ -7,6 +7,20 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async redirects() {
+    return [
+      {
+        source: "/projects/hppy-ai",
+        destination: "/projects/healthscan-test-plan",
+        permanent: true,
+      },
+      {
+        source: "/projects/hppy",
+        destination: "/projects/healthscan-test-plan",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

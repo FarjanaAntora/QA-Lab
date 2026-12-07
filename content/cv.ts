@@ -44,12 +44,8 @@ export type CVData = {
   };
 };
 
-/**
- * CV page title line — matches the final CV text.
- * Home / meta still use siteFacts.headline separately.
- */
-export const CV_HEADLINE =
-  "Lead SQA Engineer · Manual Testing & Test Design · Automation, API & AI-Assisted QA as Extensions";
+/** Same headline as hero / facts - Step CV-5 title + supporting line. */
+export const CV_HEADLINE = siteFacts.headline;
 
 export const cvData: CVData = {
   name: siteFacts.name,
@@ -69,12 +65,12 @@ export const cvData: CVData = {
     {
       role: "Lead SQA Engineer",
       company: "Golden Harvest Infotech Ltd (GHIT)",
-      period: "Oct 2024 – Present",
+      period: "Oct 2024 - Present",
       groups: [
         {
           heading: "Manual and functional testing",
           bullets: [
-            "Memorial Houston Medical (US hospital platform): sole QA across five modules (UIS, PIS, EHR, BMS, Appointment Management), tested manually with roughly 150–700 defects found per module; validated data flows, forms, UI behaviour and API and SQL results",
+            "Memorial Houston Medical (US hospital platform): sole QA across five modules (UIS, PIS, EHR, BMS, Appointment Management), tested manually with roughly 150-700 defects found per module; validated data flows, forms, UI behaviour and API and SQL results",
             "Multi-tenant SaaS (Healthcare RCM): tested tenant data isolation, per-tenant configuration, configurability and role-based access control; supported a client tenant onboarded at proof-of-concept stage",
             "Booking platform with an embedded third-party payment form and a middleware layer syncing with WordPress (booking numbers, seat counts): covered all-or-nothing package, charter and bulk bookings and payment through live and other channels",
             "Bangladesh government platforms (Satellite Billing, BRRI, Conferencing Portal): risk-based test coverage, SQL verification and UAT support",
@@ -107,19 +103,19 @@ export const cvData: CVData = {
     {
       role: "SQA Engineer",
       company: "Echologyx / Echotex",
-      period: "Dec 2022 – Oct 2024",
+      period: "Dec 2022 - Oct 2024",
       bullets: [
         "Echologyx and Echotex are the same company under different management",
         "Sole QA owner of 5 modules of a multi-client enterprise ERP serving UK and EU clients (15+ clients over about two years); uncovered 2,000+ defects across the ERP, including its API",
         "Tested mobile applications on iOS and Android using real devices, browser developer tools and BrowserStack for wide device and browser coverage",
-        "Checked A/B tests and web analytics (tracking, event and funnel analytics, session behaviour) for global luxury and automotive brand clients — a checking role, not a lead role",
+        "Checked A/B tests and web analytics (tracking, event and funnel analytics, session behaviour) for global luxury and automotive brand clients - a checking role, not a lead role",
         "Wrote SRS, SOP and test documentation; managed the defect lifecycle in Jira with development teams",
       ],
     },
     {
       role: "Web Developer / QA",
       company: "Digital Agency Nordic",
-      period: "Nov 2021 – Dec 2022",
+      period: "Nov 2021 - Dec 2022",
       bullets: [
         "QA testing and cross-browser validation for web applications, alongside WordPress development and client communication",
       ],
@@ -127,7 +123,7 @@ export const cvData: CVData = {
     {
       role: "Business Analyst & QA Manager",
       company: "Quantanite",
-      period: "Jan 2020 – Oct 2021",
+      period: "Jan 2020 - Oct 2021",
       bullets: [
         "Team management (team of 80), requirements analysis, QA oversight and quality reporting for international outsourcing clients",
       ],
@@ -135,18 +131,18 @@ export const cvData: CVData = {
     {
       role: "Business Transformation Analyst",
       company: "IPDC Finance",
-      period: "Jan 2018 – May 2019",
+      period: "Jan 2018 - May 2019",
       bullets: [
         "Built the Collateral Data Management System end to end in C# (.NET); created test environments and executed UAT",
       ],
     },
   ],
-  /** Step CV-3 skills — shared with the home Toolbox. */
+  /** Step CV-3 skills - shared with the home Toolbox. */
   skills: cvSkillsFromToolbox(),
   education: {
     degree: "BSc in Computer Science & Engineering",
-    university: "American International University — Bangladesh",
-    year: "2014 – 2018",
+    university: "American International University - Bangladesh",
+    year: "2014 - 2018",
     grade: "CGPA 3.65",
   },
 };

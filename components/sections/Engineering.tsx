@@ -52,7 +52,7 @@ export default function Engineering() {
                   </>
                 ) : null}
                 . GitHub Actions runs the suite on push and pull request to{" "}
-                <code>main</code> and <code>motion</code> — not on every branch
+                <code>main</code> and <code>motion</code> - not on every branch
                 push.
               </>
             ) : (
@@ -71,7 +71,7 @@ export default function Engineering() {
                   , FCP <strong>{fcp}</strong>
                 </>
               ) : null}
-              . Values are the minima across those runs — not a “95+” claim.
+              . Values are the minima across those runs - not a “95+” claim.
             </p>
           ) : null}
 

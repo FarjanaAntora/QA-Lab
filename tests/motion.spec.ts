@@ -11,7 +11,8 @@ test.describe("motion variation", () => {
     await projects.scrollIntoViewIfNeeded();
     await expect(projects).toContainText("Hppy AI");
     await expect(projects).toContainText("Memorial Houston Medical");
-    await expect(projects).toContainText("roughly 150-700 defects per module");
+    await expect(projects).toContainText("roughly 150-700");
+    await expect(projects).toContainText("defects per module");
 
     const diagram = page.locator("[data-flow-diagram]");
     await expect(diagram).toBeVisible();

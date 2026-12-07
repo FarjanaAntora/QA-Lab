@@ -430,7 +430,7 @@ function ExperimentFour() {
               </li>
               <li>
                 Find the password field by label and fill it from{" "}
-                <code>E2E_USER_PASSWORD</code> — no hardcoded secrets in the
+                <code>E2E_USER_PASSWORD</code> - no hardcoded secrets in the
                 test
               </li>
               <li>Click the Log in button by role and name</li>
@@ -439,7 +439,7 @@ function ExperimentFour() {
                 <code>/dashboard</code> (regex, not a brittle exact string)
               </li>
               <li>
-                Assert the welcome heading is visible — the user is actually
+                Assert the welcome heading is visible - the user is actually
                 logged in
               </li>
             </ol>

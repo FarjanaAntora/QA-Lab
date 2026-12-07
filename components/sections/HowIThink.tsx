@@ -55,9 +55,9 @@ const loginContent: Record<LoginMode, Lens> = {
     heading: "What happens at the edges?",
     considerations: [
       "Email field: what is the maximum allowed length? What happens at 255 characters?",
-      "Password: minimum 8 characters — what about exactly 7? Exactly 8?",
+      "Password: minimum 8 characters - what about exactly 7? Exactly 8?",
       "What about a password that is 500 characters long?",
-      "Empty email + valid password — which error fires first?",
+      "Empty email + valid password - which error fires first?",
       "Unicode characters in the email field",
       "Whitespace only in both fields",
     ],
@@ -67,10 +67,10 @@ const loginContent: Record<LoginMode, Lens> = {
     considerations: [
       "SQL injection in the email field: ' OR 1=1 --",
       "HTML in the password: <script>alert('xss')</script>",
-      "What if the auth server is down — does the UI fail gracefully?",
+      "What if the auth server is down - does the UI fail gracefully?",
       "Copy-pasting a password with leading/trailing spaces",
-      "Submitting the form twice rapidly — does it send two login requests?",
-      "Back button after login — can you return to the login page?",
+      "Submitting the form twice rapidly - does it send two login requests?",
+      "Back button after login - can you return to the login page?",
     ],
   },
   SECURITY: {
@@ -112,10 +112,10 @@ const extractionContent: Record<ExtractionMode, Lens> = {
   FUNCTIONAL: {
     heading: "What does a correct extraction look like, end to end?",
     considerations: [
-      "From upload through OCR and structured fields to what is stored — what does “correct” mean at each step?",
+      "From upload through OCR and structured fields to what is stored - what does “correct” mean at each step?",
       "Does every stored value map back to something on the source page?",
       "If a field is absent on the document, does it stay empty rather than being invented?",
-      "Who confirms the extraction before it is written — and can they accept, correct, or reject it?",
+      "Who confirms the extraction before it is written - and can they accept, correct, or reject it?",
       "Do downstream steps use the verified value, not the raw model string?",
     ],
   },
@@ -125,7 +125,7 @@ const extractionContent: Record<ExtractionMode, Lens> = {
       "Poor scans: faint pages, skewed photos, stamps across the text",
       "Handwriting that could be read two ways",
       "Multi-page documents where a value starts on one page and finishes on the next",
-      "Very large files — does the pipeline finish, or does it silently truncate?",
+      "Very large files - does the pipeline finish, or does it silently truncate?",
       "Mixed languages on the same page or in the same packet",
     ],
   },
@@ -135,7 +135,7 @@ const extractionContent: Record<ExtractionMode, Lens> = {
       "Corrupted files that look uploadable but cannot be read",
       "Wrong file types presented as documents",
       "Empty documents and cover sheets with no extractable content",
-      "Duplicate uploads of the same file — does the system create a second record?",
+      "Duplicate uploads of the same file - does the system create a second record?",
       "How does the UI report failure without writing a partial extraction?",
     ],
   },
@@ -152,7 +152,7 @@ const extractionContent: Record<ExtractionMode, Lens> = {
   "AI BEHAVIOUR": {
     heading: "When does a fluent answer still fail?",
     considerations: [
-      "A plausible but unsupported value — ordinary-looking, not on the page",
+      "A plausible but unsupported value - ordinary-looking, not on the page",
       "An answer with no source span to cite",
       "A refusal that should have happened, and did not",
       "How do you catch those without asserting an exact string?",
@@ -166,7 +166,7 @@ const extractionContent: Record<ExtractionMode, Lens> = {
       "A rise in human corrections on a field that used to pass through",
       "Re-running the same document after a prompt or model change and comparing the last accepted output",
       "A trace when the call chain gets longer, or when a fallback model takes over",
-      "Does a slow or partial read wait — or write an incomplete record to catch up?",
+      "Does a slow or partial read wait - or write an incomplete record to catch up?",
     ],
   },
 };
@@ -248,7 +248,7 @@ export default function HowIThink() {
           </h3>
           <p className={styles.demoSubtext}>
             The login form is the easy entry. AI document extraction uses the
-            same kind of lens — different risks.
+            same kind of lens - different risks.
           </p>
 
           <div

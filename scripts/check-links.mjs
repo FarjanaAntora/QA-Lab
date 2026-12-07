@@ -20,17 +20,18 @@ const staticAssets = [
 const seedPaths = [
   "/",
   "/cv",
-  "/projects/healthscan-test-plan",
   "/projects/mhm-ehr-qa",
   "/projects/enterprise-erp-qa",
+  "/projects/healthscan-test-plan",
+  "/projects/hppy-ai",
   "/projects/bd-government-qa",
   "/projects/playwright-ai-qa-framework",
   "/opengraph-image",
   "/twitter-image",
   ...[
-    "healthscan-test-plan",
     "mhm-ehr-qa",
     "enterprise-erp-qa",
+    "healthscan-test-plan",
     "bd-government-qa",
     "playwright-ai-qa-framework",
   ].flatMap((slug) => [

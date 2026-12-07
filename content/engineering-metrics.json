@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2026-12-06T07:01:13.514Z",
+  "measuredAt": "2026-12-07T11:10:23.358Z",
   "playwright": {
-    "listed": 62,
-    "ciRunnable": 59,
+    "listed": 115,
+    "ciRunnable": 112,
     "productionSkippedWithoutProdUrl": 3,
     "note": "npx playwright test --list. CI runs the full suite on push/PR to main and motion; 3 production smoke tests skip unless PROD_URL is set."
   },
@@ -23,12 +23,12 @@
     "repoUrl": "https://github.com/FarjanaAntora/QA-Lab",
     "actionsUrl": "https://github.com/FarjanaAntora/QA-Lab/actions",
     "latestWorkflowRun": {
-      "id": 47620622974,
-      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47620622974",
-      "status": "in_progress",
-      "conclusion": null,
-      "branch": "main",
-      "createdAt": "2026-12-06T06:59:52Z"
+      "id": 47648131746,
+      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47648131746",
+      "status": "completed",
+      "conclusion": "failure",
+      "branch": "motion",
+      "createdAt": "2026-12-06T12:14:32Z"
     }
   },
   "axe": {
@@ -128,7 +128,7 @@
         "ids": []
       }
     ],
-    "statement": "axe-core: 2 violations on home across 3 themes (label-content-name-mismatch, scrollable-region-focusable); 0 on the case-study and CV pages tested. Automated checks only — not a WCAG conformance claim."
+    "statement": "axe-core: 2 violations on home across 3 themes (label-content-name-mismatch, scrollable-region-focusable); 0 on the case-study and CV pages tested. Automated checks only - not a WCAG conformance claim."
   },
   "lighthouse": {
     "pages": [
@@ -141,83 +141,83 @@
       "desktop"
     ],
     "summary": {
-      "performance": 81,
+      "performance": 63,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpMs": 905
+      "fcpMs": 908
     },
     "runs": [
       {
         "page": "home",
         "path": "/",
         "formFactor": "mobile",
-        "performance": 94,
+        "performance": 72,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1057
+        "fcpMs": 1058
       },
       {
         "page": "home",
         "path": "/",
         "formFactor": "desktop",
-        "performance": 81,
+        "performance": 63,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1056
+        "fcpMs": 1059
       },
       {
         "page": "case-study",
         "path": "/projects/healthscan-test-plan",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 909
+      },
+      {
+        "page": "case-study",
+        "path": "/projects/healthscan-test-plan",
+        "formFactor": "desktop",
+        "performance": 91,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 909
+      },
+      {
+        "page": "cv",
+        "path": "/cv",
         "formFactor": "mobile",
         "performance": 99,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 906
-      },
-      {
-        "page": "case-study",
-        "path": "/projects/healthscan-test-plan",
-        "formFactor": "desktop",
-        "performance": 87,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100,
-        "fcpMs": 906
-      },
-      {
-        "page": "cv",
-        "path": "/cv",
-        "formFactor": "mobile",
-        "performance": 100,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100,
-        "fcpMs": 905
+        "fcpMs": 908
       },
       {
         "page": "cv",
         "path": "/cv",
         "formFactor": "desktop",
-        "performance": 86,
+        "performance": 76,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 906
+        "fcpMs": 909
       }
     ]
   },
-  "updatedAt": "2026-12-06T07:01:13.514Z",
-  "playwrightPassed": 59,
+  "updatedAt": "2026-12-07T11:10:23.358Z",
+  "playwrightPassed": 112,
   "axeViolations": 6,
   "lighthouseLegacy": {
-    "performance": 81,
+    "performance": 63,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
-    "fcpMs": 905
+    "fcpMs": 908
   }
 }

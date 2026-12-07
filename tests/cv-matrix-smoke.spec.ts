@@ -43,9 +43,14 @@ test.describe("static CV page", () => {
     ).toBeVisible();
     await expect(page.getByText("Playwright", { exact: false }).first()).toBeVisible();
     await expect(page.getByText("DeepEval", { exact: false }).first()).toBeVisible();
-    await expect(page.getByText("Automation & CI/CD", { exact: false }).first()).toBeVisible();
     await expect(
-      page.getByText("Performance & Access Control", { exact: false }).first(),
+      page.getByText("Automation (extension)", { exact: false }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Performance", { exact: true }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText("JMeter (working knowledge)", { exact: false }).first(),
     ).toBeVisible();
     await expect(page.getByText("farjana1319ontu@gmail.com")).toBeVisible();
     await expect(

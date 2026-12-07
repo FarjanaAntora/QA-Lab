@@ -30,10 +30,10 @@ export default function Contact() {
             Have something interesting to break?
           </h2>
           <p className={`text-body ${styles.subcopy}`}>
-            I&apos;m open to senior QA and AI quality engineering roles.
-            Particularly interested in product companies, evaluation
-            infrastructure, and anything at the intersection of reliability and
-            intelligence.
+            I&apos;m open to senior QA and Lead SQA roles - test strategy, UAT,
+            release validation, API and data testing, and automation first.
+            AI-assisted QA is a supporting interest where the product needs
+            evaluation gates, not a primary identity.
           </p>
 
           <StaggerGroup className={styles.links}>
