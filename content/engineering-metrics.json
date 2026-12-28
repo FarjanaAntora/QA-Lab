@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-06T07:04:31.529Z",
+  "measuredAt": "2026-12-28T10:23:39.753Z",
   "playwright": {
     "listed": 62,
     "ciRunnable": 59,
@@ -23,12 +23,12 @@
     "repoUrl": "https://github.com/FarjanaAntora/QA-Lab",
     "actionsUrl": "https://github.com/FarjanaAntora/QA-Lab/actions",
     "latestWorkflowRun": {
-      "id": 47620622974,
-      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/47620622974",
+      "id": 52274542140,
+      "url": "https://github.com/FarjanaAntora/QA-Lab/actions/runs/52274542140",
       "status": "in_progress",
       "conclusion": null,
       "branch": "main",
-      "createdAt": "2026-12-06T06:59:52Z"
+      "createdAt": "2026-12-28T10:19:40Z"
     }
   },
   "axe": {
@@ -145,18 +145,18 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpMs": 906
+      "fcpMs": 905
     },
     "runs": [
       {
         "page": "home",
         "path": "/",
         "formFactor": "mobile",
-        "performance": 94,
+        "performance": 95,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1060
+        "fcpMs": 1056
       },
       {
         "page": "home",
@@ -166,7 +166,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 1062
+        "fcpMs": 1056
       },
       {
         "page": "case-study",
@@ -176,13 +176,13 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "fcpMs": 907
+        "fcpMs": 905
       },
       {
         "page": "case-study",
         "path": "/projects/healthscan-test-plan",
         "formFactor": "desktop",
-        "performance": 86,
+        "performance": 87,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -202,7 +202,7 @@
         "page": "cv",
         "path": "/cv",
         "formFactor": "desktop",
-        "performance": 83,
+        "performance": 86,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -210,7 +210,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-06T07:04:31.529Z",
+  "updatedAt": "2026-12-28T10:23:39.753Z",
   "playwrightPassed": 59,
   "axeViolations": 6,
   "lighthouseLegacy": {
@@ -218,6 +218,6 @@
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
-    "fcpMs": 906
+    "fcpMs": 905
   }
 }
